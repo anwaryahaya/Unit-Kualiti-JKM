@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Pengurusan Unit Kualiti — JKM PSAS</title>
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .module-card {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .module-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+    .module-card:hover .module-icon {
+      transform: scale(1.08) rotate(-3deg);
+    }
+    .module-icon {
+      transition: transform 0.25s ease;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div onclick="showSection('dashboard')" class="flex items-center gap-3 cursor-pointer group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 font-extrabold shadow-md group-hover:scale-105 transition">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold tracking-wider uppercase text-amber-400">UNIT KUALITI</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">JKM PSAS</span>
+          </div>
+          <h1 class="text-sm sm:text-base font-bold text-white leading-tight">Politeknik Sultan Azlan Shah</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 no-print">
+        <button id="btn-back-dashboard" onclick="showSection('dashboard')" class="hidden items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700 transition">
+          <i data-lucide="layout-grid" class="w-4 h-4 text-amber-400"></i>
+          <span class="hidden sm:inline">Papan Pemuka Utama</span>
+        </button>
+
+        <button onclick="openConfigModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow transition">
+          <i data-lucide="settings-2" class="w-4 h-4"></i>
+          <span>Kemas Kini Pautan</span>
+        </button>
+
+        <button onclick="window.print()" class="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Cetak / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- DASHBOARD SECTION -->
+    <section id="sec-dashboard" class="space-y-8">
+      <!-- HERO BANNER -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white p-6 sm:p-8 shadow-xl border border-slate-800">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Portal Bersepadu ISO 9001:2015 • JKMTEAMPSAS</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Selamat Datang, Unit Kualiti JKM PSAS</h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Pusat capaian pantas bagi dokumen rasmi SharePoint, Senarai Induk Rekod Kualiti (<span class="font-semibold text-amber-300">PK-07(AK-01)/FOR/8</span>), Senarai Ketua Bengkel &amp; Penyelaras Makmal, serta pengurusan risiko Jabatan Kejuruteraan Mekanikal.
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-4 text-xs space-y-1.5 min-w-[250px]">
+            <div class="text-slate-300 font-medium">Pemilik Sistem (System Owner):</div>
+            <div class="font-bold text-white text-sm flex items-center gap-1.5">
+              <i data-lucide="user-check" class="w-4 h-4 text-amber-400"></i>
+              <span>Anwar bin Yahaya</span>
+            </div>
+            <div class="text-amber-300 font-mono text-[11px]">anwar.yahaya@psas.edu.my</div>
+            <div class="pt-1 border-t border-white/10 text-slate-300 flex items-center justify-between">
+              <span>Sesi Aktif:</span>
+              <span id="dash-session-badge" class="font-bold text-white">SESI 2: 2026/2027</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 MODULES GRID -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Akses Pantas 9 Modul Utama Unit Kualiti</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Klik mana-mana modul di bawah untuk mengakses repositori SharePoint dan rekod rasmi</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 w-fit">
+            9 Modul Bersepadu
+          </span>
+        </div>
+
+        <div id="dashboard-modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- MODULE 1: CQI (KP) -->
+    <section id="sec-cqi" class="hidden space-y-6">
+      <div id="card-cqi"></div>
+
+      <!-- PENGHANTARAN DOKUMEN SESI 1 2026/2027 (CQI KP) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-slate-200 bg-slate-50/70 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-blue-600 text-white text-xs font-bold">CQI KETUA PROGRAM</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-700 text-xs font-bold">DUW • DJJ • DJA • DJF • DJM</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">Penghantaran Dokumen Sesi 1 2026/2027</h3>
+              <p class="text-xs text-slate-500">Tandakan kotak semak bagi setiap komponen laporan CQI yang telah diserahkan oleh pensyarah kursus.</p>
+            </div>
+
+            <!-- STATISTIK RINGKAS CQI -->
+            <div class="grid grid-cols-3 gap-2.5 shrink-0 text-center">
+              <div class="px-3 py-2 rounded-xl bg-white border border-slate-200 shadow-xs">
+                <div class="text-[10px] font-bold text-slate-500 uppercase">Jumlah Rekod</div>
+                <div id="cqi-stat-total" class="text-base font-extrabold text-slate-900">0</div>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 shadow-xs">
+                <div class="text-[10px] font-bold text-emerald-700 uppercase">Lengkap</div>
+                <div id="cqi-stat-complete" class="text-base font-extrabold text-emerald-700">0</div>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 shadow-xs">
+                <div class="text-[10px] font-bold text-amber-700 uppercase">Belum Lengkap</div>
+                <div id="cqi-stat-pending" class="text-base font-extrabold text-amber-700">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FILTER, SEARCH & EXPORT BAR -->
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 pt-2 border-t border-slate-200/80 no-print">
+            <div class="flex flex-wrap gap-2">
+              <select id="cqi-filter-course" onchange="renderCqiTable()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 max-w-xs">
+                <option value="ALL">Semua Kursus (35 Kursus)</option>
+              </select>
+
+              <select id="cqi-filter-status" onchange="renderCqiTable()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="ALL">Semua Status Serahan</option>
+                <option value="COMPLETE">Lengkap Semua Item</option>
+                <option value="INCOMPLETE">Belum Lengkap</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative flex-1 sm:flex-initial">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                <input id="cqi-search-input" oninput="renderCqiTable()" type="text" placeholder="Cari nama pensyarah, kelas, kod..." class="pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs w-full sm:w-60 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+              <button onclick="exportCqiCsv()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition whitespace-nowrap" title="Muat turun laporan status serahan CQI ke fail CSV">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                <span>Eksport CSV</span>
+              </button>
+              <button onclick="openResetCqiModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition whitespace-nowrap" title="Set semula semua tanda semak">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset Semakan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="py-3 px-3 font-bold border-r border-slate-700 w-12 text-center">Bil</th>
+                <th class="py-3 px-3 font-bold border-r border-slate-700 min-w-[230px]">Nama Pensyarah</th>
+                <th class="py-3 px-3 font-bold border-r border-slate-700 min-w-[150px]">Kelas</th>
+                <th class="py-3 px-2 font-bold border-r border-slate-700 text-center w-24">Graf CORR CLO</th>
+                <th class="py-3 px-2 font-bold border-r border-slate-700 text-center w-24">Graf CORR Grade</th>
+                <th class="py-3 px-2 font-bold border-r border-slate-700 text-center w-24">CLO / PLO / GSA</th>
+                <th class="py-3 px-2 font-bold border-r border-slate-700 text-center w-24">Graf PLO / GSA</th>
+                <th class="py-3 px-2 font-bold border-r border-slate-700 text-center w-24">Graf CAFA (jika ada)</th>
+                <th class="py-3 px-2 font-bold border-r border-slate-700 text-center w-28">Analisa Penilaian Akhir</th>
+                <th class="py-3 px-2 font-bold text-center w-24 no-print">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="cqi-table-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: JADUAL BENGKEL & MAKMAL -->
+    <section id="sec-jadual" class="hidden space-y-6">
+      <div id="card-jadual"></div>
+    </section>
+
+    <!-- MODULE 3: SURAT PERINGATAN / TUNJUK SEBAB -->
+    <section id="sec-surat" class="hidden space-y-6">
+      <div id="card-surat"></div>
+    </section>
+
+    <!-- MODULE 4: PEMANTAUAN PB 50% -->
+    <section id="sec-pb50" class="hidden space-y-6">
+      <div id="card-pb50"></div>
+    </section>
+
+    <!-- MODULE 5: PEMANTAUAN iPDP -->
+    <section id="sec-ipdp" class="hidden space-y-6">
+      <div id="card-ipdp"></div>
+    </section>
+
+    <!-- MODULE 6: PROSEDUR KUALITI (PK) -->
+    <section id="sec-pk" class="hidden space-y-6">
+      <div id="card-pk"></div>
+
+      <!-- SENARAI INDUK REKOD KUALITI TABLE -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-600 text-white text-xs font-bold">PK-07(AK-01)/FOR/8</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-700 text-xs font-bold">K06 • Pindaan 00</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">Senarai Induk Rekod Kualiti (JKM PSAS)</h3>
+            <p class="text-xs text-slate-500">Rujukan kawalan dokumen, lokasi simpanan, tempoh simpanan dan pegawai bertanggungjawab</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5 no-print">
+            <select id="pk-filter-category" onchange="renderPkTable()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">Semua Prosedur Kualiti (9 Seksyen)</option>
+              <option value="PK-01 (AK-02)">PK-01 (AK-02) Penasihatan Akademik</option>
+              <option value="PK-01 (AK-01)">PK-01 (AK-01) Penyediaan Jadual Waktu</option>
+              <option value="PK-01 (AK-03)">PK-01 (AK-03) Pengendalian Kuliah &amp; Amali</option>
+              <option value="PK-01 (AK-04)">PK-01 (AK-04) Pengendalian Projek Pelajar</option>
+              <option value="PK-01 (AK-06)">PK-01 (AK-06) Pemantauan Kehadiran Pelajar</option>
+              <option value="PK-03 (AK-02)">PK-03 (AK-02) Semakan Keberhasilan Program</option>
+              <option value="PK-01 (AK-07)">PK-01 (AK-07) Pemantauan Proses PdP</option>
+              <option value="PK-02 (AK-04)">PK-02 (AK-04) Pemantauan Peralatan PdP</option>
+              <option value="PK-07 (AK-01)">PK-07 (AK-01) Kawalan Dokumen &amp; Rekod</option>
+            </select>
+
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input id="pk-search-input" oninput="renderPkTable()" type="text" placeholder="Cari rekod, FOR, lokasi, pegawai..." class="pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="py-3 px-3 font-bold border-r border-slate-700 w-12 text-center">Bil</th>
+                <th class="py-3 px-3 font-bold border-r border-slate-700">Rekod Kualiti</th>
+                <th class="py-3 px-3 font-bold border-r border-slate-700">Prosedur Kualiti</th>
+                <th class="py-3 px-3 font-bold border-r border-slate-700">Tajuk Fail</th>
+                <th class="py-3 px-3 font-bold border-r border-slate-700">No. Rujukan</th>
+                <th class="py-3 px-3 font-bold border-r border-slate-700">Lokasi</th>
+                <th class="py-3 px-3 font-bold border-r border-slate-700">Cara Penyimpanan</th>
+                <th class="py-3 px-3 font-bold border-r border-slate-700">Tempoh Simpanan</th>
+                <th class="py-3 px-3 font-bold border-r border-slate-700">Pegawai Bertanggungjawab</th>
+                <th class="py-3 px-3 font-bold">Cara Pelupusan</th>
+              </tr>
+            </thead>
+            <tbody id="pk-table-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 7: PANDUAN iFRP -->
+    <section id="sec-ifrp" class="hidden space-y-6">
+      <div id="card-ifrp"></div>
+    </section>
+
+    <!-- MODULE 8: PENGURUSAN RISIKO -->
+    <section id="sec-risiko" class="hidden space-y-6">
+      <div id="card-risiko"></div>
+    </section>
+
+    <!-- MODULE 9: SENARAI KETUA BENGKEL & PENYELARAS MAKMAL -->
+    <section id="sec-bengkel" class="hidden space-y-6">
+      <div id="card-bengkel"></div>
+
+      <!-- INTERACTIVE INFOGRAPHIC -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+              <i data-lucide="award" class="w-3.5 h-3.5 text-amber-600"></i>
+              <span>INFOGRAFIK INTERAKTIF • SESI 2: 2026/2027 (DIPLOMA)</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Senarai Nama Pensyarah Bengkel / Makmal &amp; Ketua Bengkel JKM</h3>
+            <p class="text-xs text-slate-500">Nama bertanda lencana mahkota emas adalah <strong class="text-slate-800">KETUA BENGKEL</strong> bagi kelas tersebut. Klik mana-mana kad untuk paparan penuh.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 no-print">
+            <select id="bengkel-filter-sem" onchange="renderBengkelCards()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700">
+              <option value="ALL">Semua Semester (23 Kelas)</option>
+              <option value="Semester 1">Semester 1 (5 Kelas)</option>
+              <option value="Semester 2">Semester 2 (12 Kelas)</option>
+              <option value="Semester 3">Semester 3 (1 Kelas)</option>
+              <option value="Semester 4">Semester 4 (5 Kelas)</option>
+            </select>
+            <select id="bengkel-filter-prog" onchange="renderBengkelCards()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700">
+              <option value="ALL">Semua Program</option>
+              <option value="DKM">DKM (Mekanikal)</option>
+              <option value="DTP">DTP (Pembuatan)</option>
+              <option value="DAD">DAD (Automotif)</option>
+              <option value="DEM">DEM (Mekatronik)</option>
+            </select>
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input id="bengkel-search" oninput="renderBengkelCards()" type="text" placeholder="Cari kelas / pensyarah..." class="pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs w-48 sm:w-56">
+            </div>
+          </div>
+        </div>
+
+        <div id="bengkel-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>© 2026 Unit Kualiti, Jabatan Kejuruteraan Mekanikal (JKM), Politeknik Sultan Azlan Shah (PSAS).</div>
+      <div>Pemilik Sistem: <span class="font-semibold text-slate-700">anwar.yahaya@psas.edu.my</span></div>
+    </div>
+  </footer>
+
+  <!-- MODAL: KEMAS KINI PAUTAN & TETAPAN -->
+  <div id="modal-config" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="settings-2" class="w-5 h-5 text-amber-400"></i>
+          <div>
+            <h3 class="text-base font-bold">Kemas Kini Pautan SharePoint &amp; Tetapan Sistem</h3>
+            <p class="text-[11px] text-slate-300">Pemilik Sah: anwar.yahaya@psas.edu.my</p>
+          </div>
+        </div>
+        <button onclick="closeConfigModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-amber-900 space-y-1">
+          <div class="font-bold flex items-center gap-1.5">
+            <i data-lucide="info" class="w-4 h-4 text-amber-600"></i>
+            <span>Cara Kekalkan Pautan HTML Sama Selepas Kemas Kini:</span>
+          </div>
+          <p>Kemaskini pautan atau label sesi di bawah, klik <strong>Simpan Tetapan</strong>, kemudian klik <strong>Muat Turun Fail HTML Terkini (.html)</strong>. Muat naik dan gantikan (<em>Replace / Manage Versions</em>) fail asal di SharePoint / Google Drive / GitHub Pages anda.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Label Sesi Semasa</label>
+            <input id="cfg-session" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Pemilik Sistem</label>
+            <input type="text" value="anwar.yahaya@psas.edu.my" readonly class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-100 text-slate-600 font-mono">
+          </div>
+        </div>
+
+        <div id="cfg-links-container" class="space-y-3 pt-2 border-t border-slate-200"></div>
+      </div>
+
+      <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="downloadUpdatedHtml()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Muat Turun Fail HTML Terkini (.html)</span>
+          </button>
+          <button onclick="exportJsonConfig()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold">
+            <i data-lucide="file-json" class="w-4 h-4"></i>
+            <span>Eksport JSON</span>
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <span>Import JSON</span>
+            <input type="file" accept=".json" onchange="importJsonConfig(event)" class="hidden">
+          </label>
+        </div>
+
+        <div class="flex gap-2">
+          <button onclick="resetDefaultConfig()" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50">Reset Asal</button>
+          <button onclick="saveConfigChanges()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow">Simpan Tetapan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PENGESAHAN RESET SEMAKAN CQI -->
+  <div id="modal-reset-cqi" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="p-5 bg-rose-600 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          <h3 class="text-base font-extrabold">Sahkan Reset Semakan CQI</h3>
+        </div>
+        <button onclick="closeResetCqiModal()" class="p-1 rounded-lg hover:bg-rose-700 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <p class="text-slate-700 leading-relaxed">
+          Adakah anda pasti mahu menetapkan semula <strong>semua tanda semak CQI (KP)</strong>? Tindakan ini akan memadam status semakan semasa dalam pelayar ini.
+        </p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeResetCqiModal()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold">Batal</button>
+          <button onclick="confirmResetCqiChecklist()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow">Ya, Reset Semua</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PERINCIAN KETUA BENGKEL -->
+  <div id="modal-bengkel" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="p-5 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <span id="mb-sem" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">SEMESTER</span>
+          <h3 id="mb-class" class="text-xl font-extrabold">KELAS</h3>
+        </div>
+        <button onclick="closeBengkelModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500 font-semibold">Kod &amp; Nama Kursus:</div>
+          <div id="mb-course" class="text-sm font-extrabold text-slate-900 mt-0.5"></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0">
+            <i data-lucide="crown" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase text-amber-800">Ketua Bengkel Kelas</div>
+            <div id="mb-leader" class="text-base font-extrabold text-slate-900"></div>
+          </div>
+        </div>
+        <div>
+          <div class="font-bold text-slate-700 mb-2">Agihan Pensyarah Mengikut Seksyen Bengkel / Makmal:</div>
+          <div id="mb-staff-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 text-xs font-semibold">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">Berjaya!</span>
+  </div>
+
+  <script>
+    const DEFAULT_CONFIG = {
+      sessionLabel: "SESI 2: 2026/2027",
+      modules: [
+        {
+          id: "cqi",
+          num: "01",
+          title: "1. CQI (KP)",
+          shortTitle: "CQI (KP)",
+          subtitle: "Penambahbaikan Kualiti Berterusan Ketua Program (SESI 1 2026/2027)",
+          badge: "CQI KETUA PROGRAM • SESI 1 2026/2027",
+          cardTitle: "Repositori Laporan CQI Ketua Program (DKM, DAD, DEM, DTP)",
+          cardDesc: "Akses folder rasmi SharePoint JKMTEAMPSAS bagi muat naik dan semakan laporan Penambahbaikan Kualiti Berterusan (CQI) mengikut program.",
+          btnText: "Buka Folder SharePoint CQI (KP)",
+          url: "https://psasedumy.sharepoint.com/:f:/s/JKMTEAMPSAS/IgA7Czjkhg4aTbLva7dfvKJVASosTLiIurc_woZUrOWHeMk?e=fw6H0Z",
+          icon: "trending-up",
+          gradient: "from-blue-500 to-indigo-600",
+          borderHover: "hover:border-blue-400"
+        },
+        {
+          id: "jadual",
+          num: "02",
+          title: "2. Jadual Bengkel & Makmal",
+          shortTitle: "Jadual Bengkel & Makmal",
+          subtitle: "Templet Jadual Kerja Bengkel, Makmal & Penyelenggaraan (PPM)",
+          badge: "TEMPLET JADUAL BENGKEL & MAKMAL",
+          cardTitle: "Templet Jadual Kerja Bengkel & Makmal JKM (SharePoint)",
+          cardDesc: "Muat turun templet rasmi jadual penggunaan bengkel/makmal, jadual tugas penyeliaan, dan rekod penyelenggaraan berkala.",
+          btnText: "Buka Folder Templet Jadual",
+          url: "https://psasedumy.sharepoint.com/:f:/s/JKMTEAMPSAS/IgAAXRBrVcILT5va12Twjwt9AeJo_LWgk5ReRJDJ9z2Szdw?e=k7kK77",
+          icon: "calendar-clock",
+          gradient: "from-emerald-500 to-teal-600",
+          borderHover: "hover:border-emerald-400"
+        },
+        {
+          id: "surat",
+          num: "03",
+          title: "3. Surat Peringatan / Tunjuk Sebab",
+          shortTitle: "Surat Peringatan / Tunjuk Sebab",
+          subtitle: "Templet rasmi surat peringatan ketidakhadiran & tunjuk sebab",
+          badge: "TEMPLET SURAT RASMI UNIT KUALITI",
+          cardTitle: "Templet Surat Peringatan & Surat Tunjuk Sebab (SharePoint)",
+          cardDesc: "Capaian terus kepada format surat rasmi berkepala surat PSAS bagi pemantauan kehadiran pelajar (<80%) dan pematuhan kualiti.",
+          btnText: "Buka Folder Templet Surat",
+          url: "https://psasedumy.sharepoint.com/:f:/s/JKMTEAMPSAS/IgAI1NXL_DdcS7WH_yh3E6hoAbinEq416vS9ieicuvz-8i0?e=0JTVeU",
+          icon: "file-warning",
+          gradient: "from-amber-500 to-orange-600",
+          borderHover: "hover:border-amber-400"
+        },
+        {
+          id: "pb50",
+          num: "04",
+          title: "4. Pemantauan PB 50%",
+          shortTitle: "Pemantauan PB 50%",
+          subtitle: "Semakan & pelaporan markah Penilaian Berterusan (PB 50%)",
+          badge: "PEMANTAUAN PENILAIAN BERTERUSAN (PB 50%)",
+          cardTitle: "Folder Pelaporan & Semakan Markah PB 50% (SharePoint)",
+          cardDesc: "Repositori semakan pencapaian penilaian berterusan pelajar pada pertengahan semester bagi mengenal pasti pelajar berisiko.",
+          btnText: "Buka Folder Pemantauan PB 50%",
+          url: "https://psasedumy.sharepoint.com/:f:/s/JKMTEAMPSAS/IgBcvjXjmUX2SLesEdprfHHeAVDOnTxSQQc55cbQ11VtYiM?e=R3gbeT",
+          icon: "percent",
+          gradient: "from-purple-500 to-violet-600",
+          borderHover: "hover:border-purple-400"
+        },
+        {
+          id: "ipdp",
+          num: "05",
+          title: "5. Pemantauan iPDP",
+          shortTitle: "Pemantauan iPDP",
+          subtitle: "Rekod & instrumen pemantauan Pengajaran & Pembelajaran",
+          badge: "PEMANTAUAN PROSES PDP (iPDP)",
+          cardTitle: "Folder Rekod Pemantauan iPDP JKM (SharePoint)",
+          cardDesc: "Akses dokumen perancangan, instrumen penilaian pemantauan PdP, dan pelaporan pemantauan pensyarah JKM PSAS.",
+          btnText: "Buka Folder SharePoint iPDP",
+          url: "https://psasedumy.sharepoint.com/:f:/s/JKMTEAMPSAS/IgC9zb8Ypa6eRY0NOjGF0Gs0AUf2Dc3IzP58fNOmkEDisFk?e=06LdwH",
+          icon: "clipboard-check",
+          gradient: "from-cyan-500 to-sky-600",
+          borderHover: "hover:border-cyan-400"
+        },
+        {
+          id: "pk",
+          num: "06",
+          title: "6. Prosedur Kualiti (PK)",
+          shortTitle: "Prosedur Kualiti (PK)",
+          subtitle: "SOP ISO 9001:2015 & Senarai Induk Rekod Kualiti FOR/8",
+          badge: "PROSEDUR KUALITI (ISO 9001:2015)",
+          cardTitle: "Folder Dokumen & SOP Prosedur Kualiti JKM (SharePoint)",
+          cardDesc: "Rujukan prosedur kualiti akademik (PK-01, PK-02, PK-03, PK-07) serta jadual interaktif Senarai Induk Rekod Kualiti PK-07(AK-01)/FOR/8 di bawah.",
+          btnText: "Buka Folder Prosedur Kualiti",
+          url: "https://psasedumy.sharepoint.com/:f:/s/JKMTEAMPSAS",
+          icon: "book-open-check",
+          gradient: "from-indigo-500 to-blue-700",
+          borderHover: "hover:border-indigo-400"
+        },
+        {
+          id: "ifrp",
+          num: "07",
+          title: "7. Panduan iFRP",
+          shortTitle: "Panduan iFRP",
+          subtitle: "Panduan Fail Rekod Pensyarah Digital (iFRP) JKM",
+          badge: "PANDUAN FAIL REKOD PENSYARAH (iFRP)",
+          cardTitle: "Folder Panduan & Templet iFRP JKM (SharePoint)",
+          cardDesc: "Panduan rasmi penyediaan, susunan kandungan, dan senarai semak Fail Rekod Pensyarah Digital (iFRP) Jabatan Kejuruteraan Mekanikal.",
+          btnText: "Buka Folder Panduan iFRP",
+          url: "https://psasedumy.sharepoint.com/:f:/s/JKMTEAMPSAS/IgATbjxRJmJnS6_se9tPpDhmAULVPBGFDVPB9fkSiQlebDc?e=dr48xP",
+          icon: "folder-kanban",
+          gradient: "from-teal-500 to-emerald-600",
+          borderHover: "hover:border-teal-400"
+        },
+        {
+          id: "risiko",
+          num: "08",
+          title: "8. Pengurusan Risiko",
+          shortTitle: "Pengurusan Risiko",
+          subtitle: "Repositori daftar risiko, penilaian risiko & pelan kawalan JKM",
+          badge: "PENGURUSAN RISIKO (ISO 9001:2015)",
+          cardTitle: "Folder Rasmi Pengurusan Risiko JKM (SharePoint)",
+          cardDesc: "Akses dokumen daftar risiko, laporan penilaian risiko jabatan, dan pelan tindakan kawalan (mitigasi) dalam repositori rasmi JKMTEAMPSAS.",
+          btnText: "Buka Folder Pengurusan Risiko",
+          url: "https://psasedumy.sharepoint.com/:f:/s/JKMTEAMPSAS/IgBXd3EHz4hVTKJ62IE6AELmAR8gPoJFoq9esJOtWDl5n_U?e=7X8TmK",
+          icon: "shield-alert",
+          gradient: "from-rose-500 to-red-600",
+          borderHover: "hover:border-rose-400"
+        },
+        {
+          id: "bengkel",
+          num: "09",
+          title: "9. Senarai Ketua Bengkel",
+          shortTitle: "Senarai Ketua Bengkel",
+          subtitle: "Infografik Ketua Bengkel & Penyelaras Makmal Sesi 2: 2026/2027",
+          badge: "KETUA BENGKEL & PENYELARAS MAKMAL",
+          cardTitle: "Folder Rasmi Senarai Ketua Bengkel JKM (SharePoint)",
+          cardDesc: "Akses dokumen rasmi pelantikan dan paparan infografik interaktif Ketua Bengkel & Penyelaras Makmal Sesi 2: 2026/2027 di bawah.",
+          btnText: "Buka Folder Ketua Bengkel",
+          url: "https://psasedumy.sharepoint.com/:f:/s/JKMTEAMPSAS/IgDZX3DhvZ6DQ46fgHRWxIHeAcqE0brKs_qo5-qrW5tG9Z4?e=1djIY8",
+          icon: "hard-hat",
+          gradient: "from-orange-500 to-amber-600",
+          borderHover: "hover:border-orange-400"
+        }
+      ]
+    };
+
+    const CQI_KP_DATA = [
+      // DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING
+      { course: "DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING", bil: 1, name: "SHAHROLNIZAM BIN MOHKHTAR", kelas: "DAD1D" },
+      { course: "DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING", bil: 2, name: "SITI ZALEHA BINTI CHE HARUN", kelas: "DEM1A" },
+      { course: "DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING", bil: 3, name: "MUSALMAH BINTI KAMARUDIN", kelas: "DKM1B" },
+      { course: "DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING", bil: 4, name: "SITI RAHAIDA BINTI ABDULLAH", kelas: "DAD1C" },
+      { course: "DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING", bil: 5, name: "AINA AISHIKIN BINTI MOHAMAD ALI", kelas: "DTP1D" },
+      { course: "DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING", bil: 6, name: "KAMISAH BINTI KAMIS", kelas: "DTP1E" },
+      { course: "DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING", bil: 7, name: "NORHASMAWI BIN HASSAN", kelas: "DAD1A" },
+      { course: "DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING", bil: 8, name: "KHAIRUL FAIZAH BINTI SHAHRUDIN", kelas: "DTP1A, DTP3A" },
+      { course: "DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING", bil: 9, name: "MOHD.BUKHARI BIN MD.JAHI", kelas: "DTP1B" },
+      { course: "DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING", bil: 10, name: "EMADELLA BINTI RIFAI", kelas: "DTP1C" },
+      { course: "DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING", bil: 11, name: "NOOR ATHIQAH BINTI OTHMAN", kelas: "DAD1B" },
+      { course: "DUW10042 - OCCUPATIONAL SAFETY AND HEALTH FOR ENGINEERING", bil: 12, name: "NABILA BINTI SULAIMAN", kelas: "DKM1A" },
+
+      // DJJ10223 - ENGINEERING DRAWING
+      { course: "DJJ10223 - ENGINEERING DRAWING", bil: 1, name: "MOHD NAZROL BIN MD ALI", kelas: "DTP1A" },
+      { course: "DJJ10223 - ENGINEERING DRAWING", bil: 2, name: "WAN SITI FATIMAH BINTI WAN AB RAHMAN", kelas: "DAD1D (S1), DEM1A (S2)" },
+      { course: "DJJ10223 - ENGINEERING DRAWING", bil: 3, name: "KAMISAH BINTI KAMIS", kelas: "DTP1C" },
+      { course: "DJJ10223 - ENGINEERING DRAWING", bil: 4, name: "NORASLINDA BINTI BASARI", kelas: "DKM1B" },
+      { course: "DJJ10223 - ENGINEERING DRAWING", bil: 5, name: "ZIKRI BIN ZAKARIA", kelas: "DAD1B" },
+      { course: "DJJ10223 - ENGINEERING DRAWING", bil: 6, name: "EMADELLA BINTI RIFAI", kelas: "DTP1D" },
+      { course: "DJJ10223 - ENGINEERING DRAWING", bil: 7, name: "MOHD ZULFADLI BIN AHMAD", kelas: "DAD1C" },
+      { course: "DJJ10223 - ENGINEERING DRAWING", bil: 8, name: "NOR`AIN BINTI SENIN", kelas: "DTP1B" },
+      { course: "DJJ10223 - ENGINEERING DRAWING", bil: 9, name: "SITI SYAIDATUL AKMAL BINTI KAMARUDDIN", kelas: "DKM1A (S1), DTP1E (S2)" },
+      { course: "DJJ10223 - ENGINEERING DRAWING", bil: 10, name: "AHMAD LUQMAN BIN AHMAD GHAZILAN", kelas: "DAD1A" },
+
+      // DJJ10232 - MECHANICAL WORKSHOP PRACTICE 1
+      { course: "DJJ10232 - MECHANICAL WORKSHOP PRACTICE 1", bil: 1, name: "SHARUDIN BIN HASSAN", kelas: "DKM1A" },
+      { course: "DJJ10232 - MECHANICAL WORKSHOP PRACTICE 1", bil: 2, name: "MAZNAH BINTI ILIYAS AHMAD", kelas: "DTP1E" },
+      { course: "DJJ10232 - MECHANICAL WORKSHOP PRACTICE 1", bil: 3, name: "KAMARUL AZHAR BIN MAT ZAN", kelas: "DAD1D" },
+      { course: "DJJ10232 - MECHANICAL WORKSHOP PRACTICE 1", bil: 4, name: "SARIMAH BINTI ATAN", kelas: "DTP1B" },
+      { course: "DJJ10232 - MECHANICAL WORKSHOP PRACTICE 1", bil: 5, name: "MUHAMMAD KHOIRUDIN BIN ZAKARIA", kelas: "DTP1C" },
+      { course: "DJJ10232 - MECHANICAL WORKSHOP PRACTICE 1", bil: 6, name: "AZAR BIN SHABUDIN", kelas: "DAD1B" },
+      { course: "DJJ10232 - MECHANICAL WORKSHOP PRACTICE 1", bil: 7, name: "KAMISAH BINTI KAMIS", kelas: "DTP1D" },
+      { course: "DJJ10232 - MECHANICAL WORKSHOP PRACTICE 1", bil: 8, name: "MOHD SAIFUL IZWAN BIN ABDULLAH", kelas: "DKM1B" },
+      { course: "DJJ10232 - MECHANICAL WORKSHOP PRACTICE 1", bil: 9, name: "EMADELLA BINTI RIFAI", kelas: "DTP1A" },
+      { course: "DJJ10232 - MECHANICAL WORKSHOP PRACTICE 1", bil: 10, name: "NOOR ATHIQAH BINTI OTHMAN", kelas: "DAD1A" },
+      { course: "DJJ10232 - MECHANICAL WORKSHOP PRACTICE 1", bil: 11, name: "NABILA BINTI SULAIMAN", kelas: "DAD1C" },
+
+      // DJJ10243 - WORKSHOP TECHNOLOGY
+      { course: "DJJ10243 - WORKSHOP TECHNOLOGY", bil: 1, name: "SHARUDIN BIN HASSAN", kelas: "DKM1B" },
+      { course: "DJJ10243 - WORKSHOP TECHNOLOGY", bil: 2, name: "ASRUL AFFENDI BIN AHMAD ROPAI", kelas: "DKM1A" },
+      { course: "DJJ10243 - WORKSHOP TECHNOLOGY", bil: 3, name: "SITI ZALEHA BINTI CHE HARUN", kelas: "DAD3A, DEM1A" },
+      { course: "DJJ10243 - WORKSHOP TECHNOLOGY", bil: 4, name: "AZLAN SHAH BIN KATIMAN", kelas: "DAD1A, DAD3B, DAD3C" },
+      { course: "DJJ10243 - WORKSHOP TECHNOLOGY", bil: 5, name: "MOHD NAZROL BIN MD ALI", kelas: "DTP1C" },
+      { course: "DJJ10243 - WORKSHOP TECHNOLOGY", bil: 6, name: "FARAH BINTI ABDUL MANAP", kelas: "DAD2A, DTP1A" },
+      { course: "DJJ10243 - WORKSHOP TECHNOLOGY", bil: 7, name: "NORAZAM BIN ALIMAN", kelas: "DAD2A, DTP1E" },
+      { course: "DJJ10243 - WORKSHOP TECHNOLOGY", bil: 8, name: "KHAIRUL FAIZAH BINTI SHAHRUDIN", kelas: "DTP1D" },
+      { course: "DJJ10243 - WORKSHOP TECHNOLOGY", bil: 9, name: "EMADELLA BINTI RIFAI", kelas: "DTP1B" },
+      { course: "DJJ10243 - WORKSHOP TECHNOLOGY", bil: 10, name: "MOHAMMAD HADI BIN ABD. HALIM", kelas: "DAD1B, DAD3C" },
+      { course: "DJJ10243 - WORKSHOP TECHNOLOGY", bil: 11, name: "MOHD HELMI BIN MD SALLEH", kelas: "DAD1D" },
+      { course: "DJJ10243 - WORKSHOP TECHNOLOGY", bil: 12, name: "NABILA BINTI SULAIMAN", kelas: "DAD1C" },
+
+      // DJJ20263 - ELECTRICAL AND ELECTRONIC TECHNOLOGY
+      { course: "DJJ20263 - ELECTRICAL AND ELECTRONIC TECHNOLOGY", bil: 1, name: "SITI RAHAIDA BINTI ABDULLAH", kelas: "DKM3A, DKM4A, DTP3A" },
+
+      // DJJ20273 - FLUID MECHANICS
+      { course: "DJJ20273 - FLUID MECHANICS", bil: 1, name: "MULIATY BINTI SAMSURI", kelas: "DAD5A, DAD5B, DAD5C, DAD5D" },
+      { course: "DJJ20273 - FLUID MECHANICS", bil: 2, name: "MUSALMAH BINTI KAMARUDIN", kelas: "DKM3A, DKM3B, DKM3C, DKM4A, DTP3A" },
+
+      // DJJ20282 - COMPUTER AIDED DESIGN
+      { course: "DJJ20282 - COMPUTER AIDED DESIGN", bil: 1, name: "ROZI BINTI KAMSI", kelas: "DAD3D (S1), DAD5A, DEM2A, DEM3A (S2)" },
+      { course: "DJJ20282 - COMPUTER AIDED DESIGN", bil: 2, name: "MOHD NAZROL BIN MD ALI", kelas: "DAD3A" },
+      { course: "DJJ20282 - COMPUTER AIDED DESIGN", bil: 3, name: "MOHD ZULFADLI BIN AHMAD", kelas: "DAD3B, DAD3C, DKM3A, DTP3A" },
+      { course: "DJJ20282 - COMPUTER AIDED DESIGN", bil: 4, name: "MOHAMMAD HADI BIN ABD. HALIM", kelas: "DAD3A, DAD3B, DKM3A" },
+
+      // DJJ30293 - THERMODYNAMICS
+      { course: "DJJ30293 - THERMODYNAMICS", bil: 1, name: "MULIATY BINTI SAMSURI", kelas: "DKM3C, DKM5B" },
+      { course: "DJJ30293 - THERMODYNAMICS", bil: 2, name: "SARIMAH BINTI ATAN", kelas: "DKM3A" },
+      { course: "DJJ30293 - THERMODYNAMICS", bil: 3, name: "MUHAMMAD KHOIRUDIN BIN ZAKARIA", kelas: "DAD3D, DAD5A, DAD5D, DKM4A" },
+      { course: "DJJ30293 - THERMODYNAMICS", bil: 4, name: "WAN SITI FATIMAH BINTI WAN AB RAHMAN", kelas: "DAD2A, DAD3A, DAD3B, DAD3C" },
+      { course: "DJJ30293 - THERMODYNAMICS", bil: 5, name: "KAMISAH BINTI KAMIS", kelas: "DAD3C, DTP3A" },
+      { course: "DJJ30293 - THERMODYNAMICS", bil: 6, name: "GEGE NURFAIZEE BIN FADZIL", kelas: "DKM3B" },
+      { course: "DJJ30293 - THERMODYNAMICS", bil: 7, name: "SITI SYAIDATUL AKMAL BINTI KAMARUDDIN", kelas: "DAD3A, DAD3B, DAD3C" },
+
+      // DJJ30302 - MECHANICAL WORKSHOP PRACTICE 3
+      { course: "DJJ30302 - MECHANICAL WORKSHOP PRACTICE 3", bil: 1, name: "ZAHARINA BINTI ABU HASSAN", kelas: "DKM3A" },
+      { course: "DJJ30302 - MECHANICAL WORKSHOP PRACTICE 3", bil: 2, name: "MUSALMAH BINTI KAMARUDIN", kelas: "DKM3B" },
+      { course: "DJJ30302 - MECHANICAL WORKSHOP PRACTICE 3", bil: 3, name: "NORASLINDA BINTI BASARI", kelas: "DKM3C" },
+
+      // DJJ30313 - ENGINEERING MECHANICS
+      { course: "DJJ30313 - ENGINEERING MECHANICS", bil: 1, name: "WAN MOHD NAGUIB BIN WAN ABD.RAHMAN", kelas: "DKM3A, DKM4A" },
+      { course: "DJJ30313 - ENGINEERING MECHANICS", bil: 2, name: "MAZNAH BINTI ILIYAS AHMAD", kelas: "DEM3A, DEM5A" },
+      { course: "DJJ30313 - ENGINEERING MECHANICS", bil: 3, name: "AZAR BIN SHABUDIN", kelas: "DAD3C, DAD5B, DAD5D" },
+      { course: "DJJ30313 - ENGINEERING MECHANICS", bil: 4, name: "WAN SITI FATIMAH BINTI WAN AB RAHMAN", kelas: "DAD3B, DAD5D" },
+      { course: "DJJ30313 - ENGINEERING MECHANICS", bil: 5, name: "RAHIDAH BINTI AB.RAHIM", kelas: "DTP3A" },
+      { course: "DJJ30313 - ENGINEERING MECHANICS", bil: 6, name: "NORASLINDA BINTI BASARI", kelas: "DKM3B" },
+      { course: "DJJ30313 - ENGINEERING MECHANICS", bil: 7, name: "MOHD.BUKHARI BIN MD.JAHI", kelas: "DAD3D" },
+      { course: "DJJ30313 - ENGINEERING MECHANICS", bil: 8, name: "MOHD SAIFUL IZWAN BIN ABDULLAH", kelas: "DKM3C, DKM5B" },
+      { course: "DJJ30313 - ENGINEERING MECHANICS", bil: 9, name: "NOOR ATHIQAH BINTI OTHMAN", kelas: "DAD3A" },
+
+      // DJJ30323 - STRENGTH OF MATERIALS
+      { course: "DJJ30323 - STRENGTH OF MATERIALS", bil: 1, name: "SHAHROLNIZAM BIN MOHKHTAR", kelas: "DAD5B, DAD5C, DKM3A" },
+      { course: "DJJ30323 - STRENGTH OF MATERIALS", bil: 2, name: "ZAHARINA BINTI ABU HASSAN", kelas: "DKM3C, DKM5B" },
+      { course: "DJJ30323 - STRENGTH OF MATERIALS", bil: 3, name: "AINA AISHIKIN BINTI MOHAMAD ALI", kelas: "DTP3A" },
+      { course: "DJJ30323 - STRENGTH OF MATERIALS", bil: 4, name: "MOHD SAIFUL IZWAN BIN ABDULLAH", kelas: "DAD5A, DKM3B" },
+
+      // DJJ30332 - ENGINEERING AND SOCIETY
+      { course: "DJJ30332 - ENGINEERING AND SOCIETY", bil: 1, name: "ZAHIRAN BIN HAMZAH", kelas: "DKM3B" },
+      { course: "DJJ30332 - ENGINEERING AND SOCIETY", bil: 2, name: "WAN MOHD NAGUIB BIN WAN ABD.RAHMAN", kelas: "DKM3A" },
+      { course: "DJJ30332 - ENGINEERING AND SOCIETY", bil: 3, name: "SHARUDIN BIN HASSAN", kelas: "DKM3C" },
+      { course: "DJJ30332 - ENGINEERING AND SOCIETY", bil: 4, name: "SITI ZALEHA BINTI CHE HARUN", kelas: "DEM3A" },
+      { course: "DJJ30332 - ENGINEERING AND SOCIETY", bil: 5, name: "AZLAN SHAH BIN KATIMAN", kelas: "DAD3D, DAD5D" },
+      { course: "DJJ30332 - ENGINEERING AND SOCIETY", bil: 6, name: "ABDUL RAZAK BIN NAINA MOHAMED", kelas: "DAD3B" },
+      { course: "DJJ30332 - ENGINEERING AND SOCIETY", bil: 7, name: "RAZIS BIN OTHMAN", kelas: "DAD3A, DAD3B" },
+      { course: "DJJ30332 - ENGINEERING AND SOCIETY", bil: 8, name: "MOHD HELMI BIN MD SALLEH", kelas: "DAD3C" },
+
+      // DJJ40343 - MATERIAL SCIENCE AND ENGINEERING
+      { course: "DJJ40343 - MATERIAL SCIENCE AND ENGINEERING", bil: 1, name: "AZAR BIN SHABUDIN", kelas: "DKM4A, DKM5A, DKM5C" },
+
+      // DJJ40363 - MECHANICS OF MACHINE
+      { course: "DJJ40363 - MECHANICS OF MACHINE", bil: 1, name: "ZAHARINA BINTI ABU HASSAN", kelas: "DKM4A, DKM5A, DKM5B, DKM5C" },
+
+      // DJJ40373 - PNEUMATIC AND HYRAULICS
+      { course: "DJJ40373 - PNEUMATIC AND HYRAULICS", bil: 1, name: "ROZI BINTI KAMSI", kelas: "DEM5A, DKM4A, DKM5A, DKM5B, DKM5C, DTP5A" },
+
+      // DJJ40383 - ENGINEERING DESIGN
+      { course: "DJJ40383 - ENGINEERING DESIGN", bil: 1, name: "GEGE NURFAIZEE BIN FADZIL", kelas: "DKM4A, DKM5B" },
+
+      // DJJ40392 - PROJECT 1
+      { course: "DJJ40392 - PROJECT 1", bil: 1, name: "SHARUDIN BIN HASSAN", kelas: "DKM4A" },
+      { course: "DJJ40392 - PROJECT 1", bil: 2, name: "ASRUL AFFENDI BIN AHMAD ROPAI", kelas: "DKM4A" },
+      { course: "DJJ40392 - PROJECT 1", bil: 3, name: "MOHD AZHARI BIN ABDULLAH", kelas: "DKM4A" },
+      { course: "DJJ40392 - PROJECT 1", bil: 4, name: "MULIATY BINTI SAMSURI", kelas: "DKM4A" },
+      { course: "DJJ40392 - PROJECT 1", bil: 5, name: "AZAR BIN SHABUDIN", kelas: "DKM4A" },
+      { course: "DJJ40392 - PROJECT 1", bil: 6, name: "MUSALMAH BINTI KAMARUDIN", kelas: "DKM4A" },
+      { course: "DJJ40392 - PROJECT 1", bil: 7, name: "ZIKRI BIN ZAKARIA", kelas: "DAD5A" },
+      { course: "DJJ40392 - PROJECT 1", bil: 8, name: "MOHD.KHAIRUL ANUAR SHAH BIN HASSAN", kelas: "DKM4A" },
+
+      // DJJ50403 - PROJECT 2
+      { course: "DJJ50403 - PROJECT 2", bil: 1, name: "ZAHIRAN BIN HAMZAH", kelas: "DKM5C" },
+      { course: "DJJ50403 - PROJECT 2", bil: 2, name: "AZUWAN BIN SALEHUDDIN", kelas: "DEM5A, DKM5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 3, name: "SHAHROLNIZAM BIN MOHKHTAR", kelas: "DAD5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 4, name: "ROZI BINTI KAMSI", kelas: "DAD5D" },
+      { course: "DJJ50403 - PROJECT 2", bil: 5, name: "SHARUDIN BIN HASSAN", kelas: "DAD5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 6, name: "ASRUL AFFENDI BIN AHMAD ROPAI", kelas: "DKM5C" },
+      { course: "DJJ50403 - PROJECT 2", bil: 7, name: "ZAHARINA BINTI ABU HASSAN", kelas: "DKM5C" },
+      { course: "DJJ50403 - PROJECT 2", bil: 8, name: "MOHD AZHARI BIN ABDULLAH", kelas: "DKM5B" },
+      { course: "DJJ50403 - PROJECT 2", bil: 9, name: "SITI ZALEHA BINTI CHE HARUN", kelas: "DAD5D" },
+      { course: "DJJ50403 - PROJECT 2", bil: 10, name: "AZLAN SHAH BIN KATIMAN", kelas: "DAD5C" },
+      { course: "DJJ50403 - PROJECT 2", bil: 11, name: "MULIATY BINTI SAMSURI", kelas: "DKM5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 12, name: "MAZNAH BINTI ILIYAS AHMAD", kelas: "DEM5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 13, name: "MOHD NAZROL BIN MD ALI", kelas: "DTP5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 14, name: "FARAH BINTI ABDUL MANAP", kelas: "DAD5D" },
+      { course: "DJJ50403 - PROJECT 2", bil: 15, name: "SARIMAH BINTI ATAN", kelas: "DAD5B" },
+      { course: "DJJ50403 - PROJECT 2", bil: 16, name: "MUHAMMAD KHOIRUDIN BIN ZAKARIA", kelas: "DAD5D" },
+      { course: "DJJ50403 - PROJECT 2", bil: 17, name: "AZAR BIN SHABUDIN", kelas: "DAD5B" },
+      { course: "DJJ50403 - PROJECT 2", bil: 18, name: "MUSALMAH BINTI KAMARUDIN", kelas: "DKM5B" },
+      { course: "DJJ50403 - PROJECT 2", bil: 19, name: "FIRDAUS BIN ALI", kelas: "DAD5B" },
+      { course: "DJJ50403 - PROJECT 2", bil: 20, name: "WAN SITI FATIMAH BINTI WAN AB RAHMAN", kelas: "DAD5C" },
+      { course: "DJJ50403 - PROJECT 2", bil: 21, name: "SITI RAHAIDA BINTI ABDULLAH", kelas: "DAD5D" },
+      { course: "DJJ50403 - PROJECT 2", bil: 22, name: "RAHIDAH BINTI AB.RAHIM", kelas: "DTP5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 23, name: "AINA AISHIKIN BINTI MOHAMAD ALI", kelas: "DKM5C" },
+      { course: "DJJ50403 - PROJECT 2", bil: 24, name: "KAMISAH BINTI KAMIS", kelas: "DAD5C" },
+      { course: "DJJ50403 - PROJECT 2", bil: 25, name: "NORASLINDA BINTI BASARI", kelas: "DKM5A, DKM5B" },
+      { course: "DJJ50403 - PROJECT 2", bil: 26, name: "NORHASMAWI BIN HASSAN", kelas: "DAD5D" },
+      { course: "DJJ50403 - PROJECT 2", bil: 27, name: "NORAZAM BIN ALIMAN", kelas: "DEM5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 28, name: "KHAIRUL FAIZAH BINTI SHAHRUDIN", kelas: "DTP5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 29, name: "MOHAMMAD ZAIDI BIN ZAINAL", kelas: "DAD5B" },
+      { course: "DJJ50403 - PROJECT 2", bil: 30, name: "MOHD.BUKHARI BIN MD.JAHI", kelas: "DAD5D" },
+      { course: "DJJ50403 - PROJECT 2", bil: 31, name: "MOHD SAIFUL IZWAN BIN ABDULLAH", kelas: "DAD5B" },
+      { course: "DJJ50403 - PROJECT 2", bil: 32, name: "ZIKRI BIN ZAKARIA", kelas: "DAD5C" },
+      { course: "DJJ50403 - PROJECT 2", bil: 33, name: "ABDUL RAZAK BIN NAINA MOHAMED", kelas: "DAD5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 34, name: "RAZIS BIN OTHMAN", kelas: "DAD5C" },
+      { course: "DJJ50403 - PROJECT 2", bil: 35, name: "EMADELLA BINTI RIFAI", kelas: "DAD5B" },
+      { course: "DJJ50403 - PROJECT 2", bil: 36, name: "GEGE NURFAIZEE BIN FADZIL", kelas: "DKM5B" },
+      { course: "DJJ50403 - PROJECT 2", bil: 37, name: "NOOR ATHIQAH BINTI OTHMAN", kelas: "DAD5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 38, name: "ELIZA BINTI SHAMSUDIN", kelas: "DEM5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 39, name: "ARIFF FARHAN BIN IBRAHIM", kelas: "DAD5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 40, name: "MOHD ZAKHIRI BIN YUSOF", kelas: "DAD5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 41, name: "MOHD ZULFADLI BIN AHMAD", kelas: "DAD5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 42, name: "NOR`AIN BINTI SENIN", kelas: "DTP5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 43, name: "MOHAMMAD HADI BIN ABD. HALIM", kelas: "DAD5C" },
+      { course: "DJJ50403 - PROJECT 2", bil: 44, name: "MOHD HELMI BIN MD SALLEH", kelas: "DAD5B" },
+      { course: "DJJ50403 - PROJECT 2", bil: 45, name: "MOHD.KHAIRUL ANUAR SHAH BIN HASSAN", kelas: "DKM5A" },
+      { course: "DJJ50403 - PROJECT 2", bil: 46, name: "NABILA BINTI SULAIMAN", kelas: "DAD5B" },
+      { course: "DJJ50403 - PROJECT 2", bil: 47, name: "SITI SYAIDATUL AKMAL BINTI KAMARUDDIN", kelas: "DAD5C" },
+      { course: "DJJ50403 - PROJECT 2", bil: 48, name: "AHMAD LUQMAN BIN AHMAD GHAZILAN", kelas: "DAD5A" },
+
+      // DJA20103 - AUTOMOTIVE ELECTRICAL AND ELECTRONICS
+      { course: "DJA20103 - AUTOMOTIVE ELECTRICAL AND ELECTRONICS", bil: 1, name: "MOHD ZULFADLI BIN AHMAD", kelas: "DAD2A, DAD3A, DAD3B, DAD3C, DAD3D" },
+
+      // DJA20113 - AUTOMOTIVE TECHNOLOGY 1
+      { course: "DJA20113 - AUTOMOTIVE TECHNOLOGY 1", bil: 1, name: "MOHAMMAD ZAIDI BIN ZAINAL", kelas: "DAD1A, DAD2A, DAD3A, DAD3B, DAD3C, DAD3D" },
+
+      // DJA20132 - AUTOMOTIVE WORKSHOP PRACTICE 1
+      { course: "DJA20132 - AUTOMOTIVE WORKSHOP PRACTICE 1", bil: 1, name: "ARIFF FARHAN BIN IBRAHIM", kelas: "DAD1A, DAD1C, DAD2A" },
+
+      // DJA30123 - AUTOMOTIVE TECHNOLOGY 2
+      { course: "DJA30123 - AUTOMOTIVE TECHNOLOGY 2", bil: 1, name: "ABDUL RAZAK BIN NAINA MOHAMED", kelas: "DAD3A" },
+      { course: "DJA30123 - AUTOMOTIVE TECHNOLOGY 2", bil: 2, name: "ABDUL RAZAK BIN NAINA MOHAMED", kelas: "DAD3C" },
+      { course: "DJA30123 - AUTOMOTIVE TECHNOLOGY 2", bil: 3, name: "NORHASMAWI BIN HASSAN", kelas: "DAD3D" },
+      { course: "DJA30123 - AUTOMOTIVE TECHNOLOGY 2", bil: 4, name: "RAZIS BIN OTHMAN", kelas: "DAD3B" },
+
+      // DJA30132 - AUTOMOTIVE WORKSHOP PRACTICE 2
+      { course: "DJA30132 - AUTOMOTIVE WORKSHOP PRACTICE 2", bil: 1, name: "AHMAD LUQMAN BIN AHMAD GHAZILAN", kelas: "DAD3D" },
+      { course: "DJA30132 - AUTOMOTIVE WORKSHOP PRACTICE 2", bil: 2, name: "AZLAN SHAH BIN KATIMAN", kelas: "DAD3C" },
+      { course: "DJA30132 - AUTOMOTIVE WORKSHOP PRACTICE 2", bil: 3, name: "MOHAMMAD HADI BIN ABD. HALIM", kelas: "DAD3A" },
+      { course: "DJA30132 - AUTOMOTIVE WORKSHOP PRACTICE 2", bil: 4, name: "NORHASMAWI BIN HASSAN", kelas: "DAD3B" },
+
+      // DJA40143 - INTERNAL COMBUSTION ENGINE
+      { course: "DJA40143 - INTERNAL COMBUSTION ENGINE", bil: 1, name: "AHMAD LUQMAN BIN AHMAD GHAZILAN", kelas: "DAD5B" },
+
+      // DJA50162 - VEHICLE DYNAMICS
+      { course: "DJA50162 - VEHICLE DYNAMICS", bil: 1, name: "AHMAD LUQMAN BIN AHMAD GHAZILAN", kelas: "DAD5C" },
+      { course: "DJA50162 - VEHICLE DYNAMICS", bil: 2, name: "ARIFF FARHAN BIN IBRAHIM", kelas: "DAD5B" },
+      { course: "DJA50162 - VEHICLE DYNAMICS", bil: 3, name: "MOHD ZAKHIRI BIN YUSOF", kelas: "DAD5A" },
+      { course: "DJA50162 - VEHICLE DYNAMICS", bil: 4, name: "ZIKRI BIN ZAKARIA", kelas: "DAD5D" },
+
+      // DJA50172 - AUTOMOTIVE WORKSHOP SERVICE MANAGEMENT
+      { course: "DJA50172 - AUTOMOTIVE WORKSHOP SERVICE MANAGEMENT", bil: 1, name: "ARIFF FARHAN BIN IBRAHIM", kelas: "DAD5A" },
+      { course: "DJA50172 - AUTOMOTIVE WORKSHOP SERVICE MANAGEMENT", bil: 2, name: "NABILA BINTI SULAIMAN", kelas: "DAD5D" },
+      { course: "DJA50172 - AUTOMOTIVE WORKSHOP SERVICE MANAGEMENT", bil: 3, name: "NOOR ATHIQAH BINTI OTHMAN", kelas: "DAD5C" },
+      { course: "DJA50172 - AUTOMOTIVE WORKSHOP SERVICE MANAGEMENT", bil: 4, name: "RAZIS BIN OTHMAN", kelas: "DAD5B" },
+
+      // DJF32052 - MANUFACTURING WORKSHOP PRACTICE 2
+      { course: "DJF32052 - MANUFACTURING WORKSHOP PRACTICE 2", bil: 1, name: "MOHD.BUKHARI BIN MD.JAHI", kelas: "DTP3A" },
+
+      // DJF52092 - QUALITY CONTROL
+      { course: "DJF52092 - QUALITY CONTROL", bil: 1, name: "NOR`AIN BINTI SENIN", kelas: "DTP5A" },
+
+      // DJM10162 - MECHATRONIC WORKSHOP PRACTICE 1
+      { course: "DJM10162 - MECHATRONIC WORKSHOP PRACTICE 1", bil: 1, name: "FARAH BINTI ABDUL MANAP", kelas: "DEM1A" },
+
+      // DJM30212 - C PROGRAMMING
+      { course: "DJM30212 - C PROGRAMMING", bil: 1, name: "NINIE FARAHANA BINTI KAMARULZAMAN", kelas: "DEM2A, DEM3A" },
+
+      // DJM30222 - INDUSTRIAL ELECTRONICS
+      { course: "DJM30222 - INDUSTRIAL ELECTRONICS", bil: 1, name: "NORAZAM BIN ALIMAN", kelas: "DEM2A, DEM3A" },
+
+      // DJM50252 - POWER ELECTRONICS
+      { course: "DJM50252 - POWER ELECTRONICS", bil: 1, name: "FIRDAUS BIN ALI", kelas: "DEM5A" },
+
+      // DJM50262 - EMBEDDED SYSTEM APPLICATION
+      { course: "DJM50262 - EMBEDDED SYSTEM APPLICATION", bil: 1, name: "MAZNAH BINTI ILIYAS AHMAD", kelas: "DEM5A" },
+
+      // DJM50272 - CONTROL SYSTEM
+      { course: "DJM50272 - CONTROL SYSTEM", bil: 1, name: "SITI ZALEHA BINTI CHE HARUN", kelas: "DEM5A" },
+
+      // DJM50283 - INDUSTRIAL AUTOMATION
+      { course: "DJM50283 - INDUSTRIAL AUTOMATION", bil: 1, name: "FIRDAUS BIN ALI", kelas: "DEM5A" }
+    ];
+
+    const DEFAULT_CQI_STATUS = {
+      // DUW10042 (6 lengkap)
+      "row_2": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },   // MUSALMAH BINTI KAMARUDIN (DKM1B)
+      "row_5": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },   // KAMISAH BINTI KAMIS (DTP1E)
+      "row_7": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },   // KHAIRUL FAIZAH BINTI SHAHRUDIN (DTP1A, DTP3A)
+      "row_8": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },   // MOHD.BUKHARI BIN MD.JAHI (DTP1B)
+      "row_10": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // NOOR ATHIQAH BINTI OTHMAN (DAD1B)
+      "row_11": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // NABILA BINTI SULAIMAN (DKM1A)
+
+      // DJJ10223 (4 lengkap)
+      "row_13": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // WAN SITI FATIMAH BINTI WAN AB RAHMAN
+      "row_14": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // KAMISAH BINTI KAMIS (DTP1C)
+      "row_16": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // ZIKRI BIN ZAKARIA (DAD1B)
+      "row_19": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // NOR`AIN BINTI SENIN (DTP1B)
+
+      // DJJ10232 (5 lengkap)
+      "row_23": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // MAZNAH BINTI ILIYAS AHMAD (DTP1E)
+      "row_25": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // SARIMAH BINTI ATAN (DTP1B)
+      "row_28": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // KAMISAH BINTI KAMIS (DTP1D)
+      "row_31": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // NOOR ATHIQAH BINTI OTHMAN (DAD1A)
+      "row_32": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // NABILA BINTI SULAIMAN (DAD1C)
+
+      // DJJ10243 (2 lengkap)
+      "row_38": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // FARAH BINTI ABDUL MANAP (DAD2A, DTP1A)
+      "row_40": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // KHAIRUL FAIZAH BINTI SHAHRUDIN (DTP1D)
+
+      // DJJ20273 (2 lengkap)
+      "row_46": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // MULIATY BINTI SAMSURI
+      "row_47": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // MUSALMAH BINTI KAMARUDIN
+
+      // DJJ30293 (4 lengkap)
+      "row_52": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // MULIATY BINTI SAMSURI (DKM3C, DKM5B)
+      "row_53": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // SARIMAH BINTI ATAN (DKM3A)
+      "row_55": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // WAN SITI FATIMAH BINTI WAN AB RAHMAN
+      "row_56": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // KAMISAH BINTI KAMIS (DAD3C, DTP3A)
+
+      // DJJ30302 (1 lengkap)
+      "row_60": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // MUSALMAH BINTI KAMARUDIN (DKM3B)
+
+      // DJJ30313 (7 lengkap)
+      "row_62": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // WAN MOHD NAGUIB BIN WAN ABD.RAHMAN
+      "row_63": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // MAZNAH BINTI ILIYAS AHMAD (DEM3A, DEM5A)
+      "row_64": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // AZAR BIN SHABUDIN
+      "row_65": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // WAN SITI FATIMAH BINTI WAN AB RAHMAN
+      "row_66": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // RAHIDAH BINTI AB.RAHIM (DTP3A)
+      "row_68": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // MOHD.BUKHARI BIN MD.JAHI (DAD3D)
+      "row_70": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // NOOR ATHIQAH BINTI OTHMAN (DAD3A)
+
+      // DJJ30332 (3 lengkap)
+      "row_76": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // WAN MOHD NAGUIB BIN WAN ABD.RAHMAN (DKM3A)
+      "row_80": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // ABDUL RAZAK BIN NAINA MOHAMED (DAD3B)
+      "row_81": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // RAZIS BIN OTHMAN (DAD3A, DAD3B)
+
+      // DJJ40343 (1 lengkap)
+      "row_83": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // AZAR BIN SHABUDIN
+
+      // DJJ40392 (4 lengkap)
+      "row_90": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // MULIATY BINTI SAMSURI (DKM4A)
+      "row_91": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // AZAR BIN SHABUDIN (DKM4A)
+      "row_92": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // MUSALMAH BINTI KAMARUDIN (DKM4A)
+      "row_93": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true },  // ZIKRI BIN ZAKARIA (DAD5A)
+
+      // DJJ50403 (15 lengkap)
+      "row_105": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // MULIATY BINTI SAMSURI (DKM5A)
+      "row_106": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // MAZNAH BINTI ILIYAS AHMAD (DEM5A)
+      "row_108": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // FARAH BINTI ABDUL MANAP (DAD5D)
+      "row_111": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // AZAR BIN SHABUDIN (DAD5B)
+      "row_112": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // MUSALMAH BINTI KAMARUDIN (DKM5B)
+      "row_114": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // WAN SITI FATIMAH BINTI WAN AB RAHMAN (DAD5C)
+      "row_116": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // RAHIDAH BINTI AB.RAHIM (DTP5A)
+      "row_118": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // KAMISAH BINTI KAMIS (DAD5C)
+      "row_124": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // MOHD.BUKHARI BIN MD.JAHI (DAD5D)
+      "row_126": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // ZIKRI BIN ZAKARIA (DAD5C)
+      "row_127": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // ABDUL RAZAK BIN NAINA MOHAMED (DAD5A)
+      "row_128": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // RAZIS BIN OTHMAN (DAD5C)
+      "row_131": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // NOOR ATHIQAH BINTI OTHMAN (DAD5A)
+      "row_136": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // NOR`AIN BINTI SENIN (DTP5A)
+      "row_140": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // NABILA BINTI SULAIMAN (DAD5B)
+
+      // DJA30123 (3 lengkap)
+      "row_146": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // ABDUL RAZAK BIN NAINA MOHAMED (DAD3A)
+      "row_147": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // ABDUL RAZAK BIN NAINA MOHAMED (DAD3C)
+      "row_149": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // RAZIS BIN OTHMAN (DAD3B)
+
+      // DJA50172 (3 lengkap)
+      "row_160": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // NABILA BINTI SULAIMAN (DAD5D)
+      "row_161": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // NOOR ATHIQAH BINTI OTHMAN (DAD5C)
+      "row_162": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // RAZIS BIN OTHMAN (DAD5B)
+
+      // DJF32052 (1 lengkap)
+      "row_163": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // MOHD.BUKHARI BIN MD.JAHI (DTP3A)
+
+      // DJF52092 (1 lengkap)
+      "row_164": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // NOR`AIN BINTI SENIN (DTP5A)
+
+      // DJM10162 (1 lengkap)
+      "row_165": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // FARAH BINTI ABDUL MANAP (DEM1A)
+
+      // DJM30212 (1 lengkap)
+      "row_166": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }, // NINIE FARAHANA BINTI KAMARULZAMAN (DEM2A, DEM3A)
+
+      // DJM50262 (1 lengkap)
+      "row_169": { corrClo: true, corrGrade: true, cloPloGsa: true, ploGsa: true, cafa: true, analisa: true }  // MAZNAH BINTI ILIYAS AHMAD (DEM5A)
+    };
+
+    const PK_RECORDS = [
+      { section: "PENASIHATAN AKADEMIK", bil: "1", rekod: "Slip Pendaftaran Kursus", pk: "PK-01 (AK-02)", fail: "Penasihatan Akademik", ruj: "Tidak berkaitan", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 tahun", pegawai: "PA", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-01) PENYEDIAAN JADUAL WAKTU", bil: "1", rekod: "Jadual Waktu Pensyarah", pk: "PK-01 (AK-01)", fail: "Penyediaan Jadual Waktu", ruj: "PK-01(AK-01)/FOR/1", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 tahun", pegawai: "PJWJ/AJKJW", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-01) PENYEDIAAN JADUAL WAKTU", bil: "2", rekod: "Jadual Waktu Program", pk: "PK-01 (AK-01)", fail: "Penyediaan Jadual Waktu", ruj: "PK-01(AK-01)/FOR/2", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 tahun", pegawai: "PJWJ/AJKJW", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-01) PENYEDIAAN JADUAL WAKTU", bil: "3", rekod: "Jadual Waktu Bilik Kuliah / Makmal / Bengkel", pk: "PK-01 (AK-01)", fail: "Penyediaan Jadual Waktu", ruj: "PK-01(AK-01)/FOR/3", lokasi: "Dipamerkan di lokasi", cara: "Fail Putih", tempoh: "3 tahun", pegawai: "PJWJ/AJKJW", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-01) PENYEDIAAN JADUAL WAKTU", bil: "4", rekod: "Jadual Waktu Induk Pensyarah", pk: "PK-01 (AK-01)", fail: "Penyediaan Jadual Waktu", ruj: "PK-01(AK-01)/FOR/4", lokasi: "Bilik KJ", cara: "Fail Putih", tempoh: "3 tahun", pegawai: "PJWJ/AJKJW", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-01) PENYEDIAAN JADUAL WAKTU", bil: "5", rekod: "Jadual Waktu Induk Program", pk: "PK-01 (AK-01)", fail: "Penyediaan Jadual Waktu", ruj: "PK-01(AK-01)/FOR/5", lokasi: "Bilik KJ", cara: "Fail Putih", tempoh: "3 tahun", pegawai: "PJWJ/AJKJW", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-01) PENYEDIAAN JADUAL WAKTU", bil: "6", rekod: "Jadual Waktu Induk Bilik Kuliah / Makmal / Bengkel", pk: "PK-01 (AK-01)", fail: "Penyediaan Jadual Waktu", ruj: "PK-01(AK-01)/FOR/6", lokasi: "Bilik KJ", cara: "Fail Putih", tempoh: "3 tahun", pegawai: "PJWJ/AJKJW", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-03) PENGENDALIAN KULIAH DAN AMALI", bil: "1", rekod: "Rancangan Mengajar", pk: "PK-01 (AK-03)", fail: "Pengendalian Kuliah Dan Amali", ruj: "Tidak Berkaitan", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 tahun", pegawai: "Pensyarah Kursus", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-03) PENGENDALIAN KULIAH DAN AMALI", bil: "2", rekod: "Rekod Ketidakhadiran Pelajar", pk: "PK-01 (AK-03)", fail: "Pengendalian Kuliah Dan Amali", ruj: "Tidak Berkaitan", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 tahun", pegawai: "Pensyarah Kursus", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-03) PENGENDALIAN KULIAH DAN AMALI", bil: "3", rekod: "Jadual Kerja Amali / Kerja Luar", pk: "PK-01 (AK-03)", fail: "Pengendalian Kuliah Dan Amali", ruj: "Tidak Berkaitan", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 tahun", pegawai: "Pensyarah Kursus", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-04) PENGENDALIAN PROJEK PELAJAR", bil: "1", rekod: "Rekod kehadiran pelajar", pk: "PK-01 (AK-04)", fail: "Pengendalian Projek Pelajar", ruj: "Tidak Berkaitan", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 tahun", pegawai: "Pensyarah Kursus", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-04) PENGENDALIAN PROJEK PELAJAR", bil: "2", rekod: "Buku log projek pelajar", pk: "PK-01 (AK-04)", fail: "Pengendalian Projek Pelajar", ruj: "Tidak Berkaitan", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 tahun", pegawai: "Pensyarah Kursus", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-04) PENGENDALIAN PROJEK PELAJAR", bil: "3", rekod: "Rekod markah pelajar", pk: "PK-01 (AK-04)", fail: "Pengendalian Projek Pelajar", ruj: "Tidak Berkaitan", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 tahun", pegawai: "Pensyarah Kursus", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-04) PENGENDALIAN PROJEK PELAJAR", bil: "4", rekod: "Tajuk projek", pk: "PK-01 (AK-04)", fail: "Pengendalian Projek Pelajar", ruj: "Tidak Berkaitan", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 tahun", pegawai: "Pensyarah Kursus", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-04) PENGENDALIAN PROJEK PELAJAR", bil: "5", rekod: "Takwim projek", pk: "PK-01 (AK-04)", fail: "Pengendalian Projek Pelajar", ruj: "Tidak Berkaitan", lokasi: "Tidak Berkaitan", cara: "Softcopy", tempoh: "3 tahun", pegawai: "Penyelaras Kursus", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-06) PEMANTAUAN KEHADIRAN PELAJAR", bil: "1", rekod: "Salinan Surat Peringatan Ketidakhadiran", pk: "PK-01 (AK-06)", fail: "Pemantauan Kehadiran Pelajar", ruj: "Tidak Berkaitan", lokasi: "Fail HEP Jabatan", cara: "Fail Putih", tempoh: "3 tahun", pegawai: "Pensyarah Kursus/ PA/PPP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-06) PEMANTAUAN KEHADIRAN PELAJAR", bil: "3", rekod: "Borang Pemantauan Kehadiran Kuliah / Tutorial / Amali Kurang 80%", pk: "PK-01 (AK-06)", fail: "Pemantauan Kehadiran Pelajar", ruj: "PK-01(AK-06)/FOR/1", lokasi: "Fail Kualiti Jabatan", cara: "Fail Putih", tempoh: "3 tahun", pegawai: "Pensyarah Kursus/ PA/PQJ", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-06) PEMANTAUAN KEHADIRAN PELAJAR", bil: "4", rekod: "Senarai nama pelajar yang tidak layak menduduki Peperiksaan Akhir / Markah Pentaksiran Berterusan (Kehadiran < 80%)", pk: "PK-01 (AK-06)", fail: "Pemantauan Kehadiran Pelajar", ruj: "PK-01(AK-06)/FOR/2", lokasi: "Fail Kualiti Jabatan", cara: "Fail Putih", tempoh: "3 tahun", pegawai: "PQJ", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-03 (AK-02) SEMAKAN KEBERHASILAN PROGRAM", bil: "1", rekod: "CORR", pk: "PK-03 (AK-02)", fail: "Semakan Keberhasilan Program", ruj: "Tidak berkaitan", lokasi: "Bilik Ketua Program", cara: "Fail Putih", tempoh: "1 Kitaran Program", pegawai: "KP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-03 (AK-02) SEMAKAN KEBERHASILAN PROGRAM", bil: "2", rekod: "Graf CLO PLO", pk: "PK-03 (AK-02)", fail: "Semakan Keberhasilan Program", ruj: "Tidak berkaitan", lokasi: "Dalam Talian / Bilik Ketua Program", cara: "Softcopy", tempoh: "1 Kitaran Program", pegawai: "KP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-03 (AK-02) SEMAKAN KEBERHASILAN PROGRAM", bil: "3", rekod: "Graf CORR Student Grade", pk: "PK-03 (AK-02)", fail: "Semakan Keberhasilan Program", ruj: "Tidak berkaitan", lokasi: "Dalam Talian / Bilik Ketua Program", cara: "Softcopy", tempoh: "1 Kitaran Program", pegawai: "KP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-03 (AK-02) SEMAKAN KEBERHASILAN PROGRAM", bil: "4", rekod: "CLO/PLO/GSA", pk: "PK-03 (AK-02)", fail: "Semakan Keberhasilan Program", ruj: "Tidak berkaitan", lokasi: "Dalam Talian / Bilik Ketua Program", cara: "Softcopy", tempoh: "1 Kitaran Program", pegawai: "KP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-03 (AK-02) SEMAKAN KEBERHASILAN PROGRAM", bil: "5", rekod: "Graf PLO/GSA", pk: "PK-03 (AK-02)", fail: "Semakan Keberhasilan Program", ruj: "Tidak berkaitan", lokasi: "Dalam Talian / Bilik Ketua Program", cara: "Softcopy", tempoh: "1 Kitaran Program", pegawai: "KP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-03 (AK-02) SEMAKAN KEBERHASILAN PROGRAM", bil: "6", rekod: "Graf CAFA", pk: "PK-03 (AK-02)", fail: "Semakan Keberhasilan Program", ruj: "Tidak berkaitan", lokasi: "Dalam Talian / Bilik Ketua Program", cara: "Softcopy", tempoh: "1 Kitaran Program", pegawai: "KP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-03 (AK-02) SEMAKAN KEBERHASILAN PROGRAM", bil: "7", rekod: "Analisa Pencapaian Penilaian Akhir", pk: "PK-03 (AK-02)", fail: "Semakan Keberhasilan Program", ruj: "Tidak berkaitan", lokasi: "Dalam Talian / Bilik Ketua Program", cara: "Softcopy", tempoh: "1 Kitaran Program", pegawai: "KP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-03 (AK-02) SEMAKAN KEBERHASILAN PROGRAM", bil: "8", rekod: "CORR Ikut Kursus", pk: "PK-03 (AK-02)", fail: "Semakan Keberhasilan Program", ruj: "Tidak berkaitan", lokasi: "Bilik KP", cara: "Softcopy", tempoh: "1 Kitaran Program", pegawai: "KP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-03 (AK-02) SEMAKAN KEBERHASILAN PROGRAM", bil: "9", rekod: "CORR Ikut Kursus/Panatia", pk: "PK-03 (AK-02)", fail: "Semakan Keberhasilan Program", ruj: "Tidak berkaitan", lokasi: "Bilik KP", cara: "Softcopy", tempoh: "1 Kitaran Program", pegawai: "KP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-03 (AK-02) SEMAKAN KEBERHASILAN PROGRAM", bil: "10", rekod: "Analisis PLO Keseluruhan", pk: "PK-03 (AK-02)", fail: "Semakan Keberhasilan Program", ruj: "Tidak berkaitan", lokasi: "Bilik KP", cara: "Softcopy", tempoh: "1 Kitaran Program", pegawai: "KP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-03 (AK-02) SEMAKAN KEBERHASILAN PROGRAM", bil: "11", rekod: "Analisis PLO Keseluruhan Semester semasa (ikut Summary jika berkaitan)", pk: "PK-03 (AK-02)", fail: "Semakan Keberhasilan Program", ruj: "Tidak berkaitan", lokasi: "Bilik KP", cara: "Softcopy", tempoh: "1 Kitaran Program", pegawai: "KP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-03 (AK-02) SEMAKAN KEBERHASILAN PROGRAM", bil: "13", rekod: "Analisis PLO Keseluruhan Semester Akhir (Ikut Program): Assessment Summary", pk: "PK-03 (AK-02)", fail: "Semakan Keberhasilan Program", ruj: "Tidak berkaitan", lokasi: "Bilik KP", cara: "Softcopy", tempoh: "1 Kitaran Program", pegawai: "KP", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-07) PEMANTAUAN PROSES PENGAJARAN & PEMBELAJARAN", bil: "1", rekod: "Jadual Perancangan Pemantauan PdP (Lampiran 1)", pk: "PK-01 (AK-07)", fail: "Pemantauan Proses Pembelajaran & Pengajaran", ruj: "Tidak Berkaitan", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 semester", pegawai: "PQJ", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-07) PEMANTAUAN PROSES PENGAJARAN & PEMBELAJARAN", bil: "2", rekod: "Instrumen penilaian pemantauan PdP", pk: "PK-01 (AK-07)", fail: "Pemantauan Proses Pembelajaran & Pengajaran", ruj: "Tidak Berkaitan", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 semester", pegawai: "PQJ", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-07) PEMANTAUAN PROSES PENGAJARAN & PEMBELAJARAN", bil: "3", rekod: "Instrumen penilaian pensyarah oleh pelajar", pk: "PK-01 (AK-07)", fail: "Pemantauan Proses Pembelajaran & Pengajaran", ruj: "Tidak Berkaitan", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 semester", pegawai: "PQJ", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-01 (AK-07) PEMANTAUAN PROSES PENGAJARAN & PEMBELAJARAN", bil: "4", rekod: "Laporan Pemantauan PdP Institusi (Lampiran 3)", pk: "PK-01 (AK-07)", fail: "Pemantauan Proses Pembelajaran & Pengajaran", ruj: "Tidak Berkaitan", lokasi: "Sistem berkuatkuasa", cara: "SPMP", tempoh: "3 semester", pegawai: "PQJ", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-02 (AK-04) PEMANTAUAN PERALATAN PEMBELAJARAN DAN PENGAJARAN", bil: "-", rekod: "Pemeriksaan Peralatan PdP", pk: "PK-02 (AK-04)", fail: "Pemantauan Peralatan Pembelajaran Dan Pengajaran", ruj: "(PK-02(AK-04)/FOR/1)", lokasi: "Bilik KJ", cara: "Fail Putih", tempoh: "3 tahun", pegawai: "PBMB", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-02 (AK-04) PEMANTAUAN PERALATAN PEMBELAJARAN DAN PENGAJARAN", bil: "-", rekod: "Keperluan Peralatan PdP", pk: "PK-02 (AK-04)", fail: "Pemantauan Peralatan Pembelajaran Dan Pengajaran", ruj: "PK-02(AK-04)/FOR/2", lokasi: "Bilik KJ", cara: "Fail Putih", tempoh: "3 tahun", pegawai: "PPJ", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-02 (AK-04) PEMANTAUAN PERALATAN PEMBELAJARAN DAN PENGAJARAN", bil: "-", rekod: "Status Peralatan PdP", pk: "PK-02 (AK-04)", fail: "Pemantauan Peralatan Pembelajaran Dan Pengajaran", ruj: "PK-02(AK-04)/FOR/3", lokasi: "Bilik KJ", cara: "Fail Putih", tempoh: "3 tahun", pegawai: "PAJ", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-02 (AK-04) PEMANTAUAN PERALATAN PEMBELAJARAN DAN PENGAJARAN", bil: "-", rekod: "Penyelenggaraan Berjadual", pk: "PK-02 (AK-04)", fail: "Pemantauan Peralatan Pembelajaran Dan Pengajaran", ruj: "PK-02(AK-04)/FOR/4", lokasi: "Bilik KJ", cara: "Fail Putih", tempoh: "3 tahun", pegawai: "PBMB", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-02 (AK-04) PEMANTAUAN PERALATAN PEMBELAJARAN DAN PENGAJARAN", bil: "-", rekod: "Borang Keluar / Masuk Peralatan Oleh Pembekal", pk: "PK-02 (AK-04)", fail: "Pemantauan Peralatan Pembelajaran Dan Pengajaran", ruj: "PK-02(AK-04)/FOR/5", lokasi: "Bilik PPJ", cara: "Fail Putih", tempoh: "3 tahun", pegawai: "PPJ", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-02 (AK-04) PEMANTAUAN PERALATAN PEMBELAJARAN DAN PENGAJARAN", bil: "-", rekod: "Senarai Aset Alih Kerajaan (KEWPA 7)", pk: "PK-02 (AK-04)", fail: "Pemantauan Peralatan Pembelajaran Dan Pengajaran", ruj: "Tidak berkaitan", lokasi: "Dipamer di lokasi berkaitan", cara: "Tidak berkenaan", tempoh: "Sepanjang masa selagi tiada perubahan kuantiti, lokasi dan pegawai bertanggungjawab", pegawai: "Penyelia Makmal", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-02 (AK-04) PEMANTAUAN PERALATAN PEMBELAJARAN DAN PENGAJARAN", bil: "-", rekod: "Salinan Senarai Aset Alih Kerajaan (KEWPA 7)", pk: "PK-02 (AK-04)", fail: "Pemantauan Peralatan Pembelajaran Dan Pengajaran", ruj: "Tidak berkaitan", lokasi: "Bilik KJ", cara: "Fail Putih", tempoh: "Sepanjang masa selagi tiada perubahan kuantiti, lokasi dan pegawai bertanggungjawab", pegawai: "PAJ", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-02 (AK-04) PEMANTAUAN PERALATAN PEMBELAJARAN DAN PENGAJARAN", bil: "-", rekod: "Borang Aduan Kerosakan Aset Alih Kerajaan (KEWPA 10)", pk: "PK-02 (AK-04)", fail: "Pemantauan Peralatan Pembelajaran Dan Pengajaran", ruj: "Tidak berkaitan", lokasi: "Bilik KJ", cara: "Sistem yang berkuatkuasa", tempoh: "Sepanjang hayat peralatan", pegawai: "KJ/ PPJ/PAJ/PBMB", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-02 (AK-04) PEMANTAUAN PERALATAN PEMBELAJARAN DAN PENGAJARAN", bil: "-", rekod: "Rekod Penyelenggaraan Aset Alih (KEWPA 15)", pk: "PK-02 (AK-04)", fail: "Pemantauan Peralatan Pembelajaran Dan Pengajaran", ruj: "Tidak berkaitan", lokasi: "Bilik KJ", cara: "Fail Putih", tempoh: "Sepanjang hayat peralatan", pegawai: "PPJ/Penolong jurutera", lupus: "Mengikut Perintah Am" },
+      { section: "PROSEDUR KUALITI PK-07 (AK-01) KAWALAN DOKUMEN DAN REKOD KUALITI", bil: "1", rekod: "Senarai Induk Rekod Kualiti", pk: "PK-07 (AK-01)", fail: "Kawalan Rekod", ruj: "PK-07(AK-01)/FOR/8", lokasi: "Bilik Kualiti Jabatan", cara: "Fail Putih", tempoh: "Sehingga terdapat pindaan baru", pegawai: "PQJ", lupus: "Mengikut Perintah Am" }
+    ];
+
+    const BENGKEL_DATA = [
+      { sem: "Semester 1", prog: "DKM", kelas: "DKM 1A", kursus: "DJJ10232 - Mechanical Workshop Practice 1", ketua: "ROSHILA", staff: [{ area: "FITTING", name: "ROSHILA", isKetua: true }, { area: "MACHINE", name: "SHARUDIN", isKetua: false }, { area: "WELDING", name: "KAMARUL", isKetua: false }] },
+      { sem: "Semester 1", prog: "DTP", kelas: "DTP 1A", kursus: "DJJ10232 - Mechanical Workshop Practice 1", ketua: "EMADELLA", staff: [{ area: "FITTING", name: "EMADELLA", isKetua: true }, { area: "MACHINE", name: "NOR'AIN", isKetua: false }, { area: "WELDING", name: "KHOIRUDIN", isKetua: false }] },
+      { sem: "Semester 1", prog: "DTP", kelas: "DTP 1B", kursus: "DJJ10232 - Mechanical Workshop Practice 1", ketua: "ZAHARINA", staff: [{ area: "FITTING", name: "ZAHARINA", isKetua: true }, { area: "MACHINE", name: "GEGE", isKetua: false }, { area: "WELDING", name: "AZUWAN", isKetua: false }] },
+      { sem: "Semester 1", prog: "DAD", kelas: "DAD 1A", kursus: "DJJ10232 - Mechanical Workshop Practice 1", ketua: "ATHIQAH", staff: [{ area: "FITTING", name: "ATHIQAH", isKetua: true }, { area: "MACHINE", name: "HELMI S", isKetua: false }, { area: "WELDING", name: "KAMARUL", isKetua: false }] },
+      { sem: "Semester 1", prog: "DAD", kelas: "DAD 1B", kursus: "DJJ10232 - Mechanical Workshop Practice 1", ketua: "ROZI", staff: [{ area: "FITTING", name: "ROZI", isKetua: true }, { area: "MACHINE", name: "BURHAN", isKetua: false }, { area: "WELDING", name: "AZAM", isKetua: false }] },
+      { sem: "Semester 2", prog: "DKM", kelas: "DKM 2A", kursus: "DJJ20252 - Mechanical Workshop Practice 2", ketua: "MUSALMAH", staff: [{ area: "WELDING", name: "NAGUIB", isKetua: false }, { area: "FOUNDRY", name: "MUSALMAH", isKetua: true }, { area: "MACHINE", name: "KAMARUL", isKetua: false }] },
+      { sem: "Semester 2", prog: "DKM", kelas: "DKM 2B", kursus: "DJJ20252 - Mechanical Workshop Practice 2", ketua: "MULIATY", staff: [{ area: "WELDING", name: "KAMARUL", isKetua: false }, { area: "FOUNDRY", name: "MULIATY", isKetua: true }, { area: "MACHINE", name: "LINDA", isKetua: false }] },
+      { sem: "Semester 2", prog: "DTP", kelas: "DTP 2A", kursus: "DJF22042 - Manufacturing Workshop Practice 1", ketua: "SARIMAH", staff: [{ area: "MACHINING", name: "SARIMAH", isKetua: true }, { area: "TIG/MIG", name: "KHOIRUDIN", isKetua: false }, { area: "FOUNDRY", name: "KAMISAH", isKetua: false }] },
+      { sem: "Semester 2", prog: "DTP", kelas: "DTP 2B", kursus: "DJF22042 - Manufacturing Workshop Practice 1", ketua: "SARIMAH", staff: [{ area: "MACHINING", name: "SARIMAH", isKetua: true }, { area: "TIG/MIG", name: "AZAR", isKetua: false }, { area: "FOUNDRY", name: "AINA", isKetua: false }] },
+      { sem: "Semester 2", prog: "DTP", kelas: "DTP 2C", kursus: "DJF22042 - Manufacturing Workshop Practice 1", ketua: "SARIMAH", staff: [{ area: "MACHINING", name: "SARIMAH", isKetua: true }, { area: "TIG/MIG", name: "SAIFUL", isKetua: false }, { area: "FOUNDRY", name: "AINA", isKetua: false }] },
+      { sem: "Semester 2", prog: "DTP", kelas: "DTP 2D", kursus: "DJF22042 - Manufacturing Workshop Practice 1", ketua: "FIRDAUS", staff: [{ area: "MACHINING", name: "FIRDAUS", isKetua: true }, { area: "TIG/MIG", name: "BUKHARI", isKetua: false }, { area: "FOUNDRY", name: "NOR'AIN", isKetua: false }] },
+      { sem: "Semester 2", prog: "DTP", kelas: "DTP 2E", kursus: "DJF22042 - Manufacturing Workshop Practice 1", ketua: "ASRUL", staff: [{ area: "MACHINING", name: "ASRUL", isKetua: true }, { area: "TIG/MIG", name: "BUKHARI", isKetua: false }, { area: "FOUNDRY", name: "FAIZAH", isKetua: false }] },
+      { sem: "Semester 2", prog: "DAD", kelas: "DAD 2A", kursus: "DJA20132 - Automotive Workshop Practice 1", ketua: "RAZAK", staff: [{ area: "ENGINE", name: "BURHAN", isKetua: false }, { area: "CHASIS", name: "RAZIS", isKetua: false }, { area: "ELECTRICAL", name: "RAZAK", isKetua: true }] },
+      { sem: "Semester 2", prog: "DAD", kelas: "DAD 2B", kursus: "DJA20132 - Automotive Workshop Practice 1", ketua: "ZAKHIRI", staff: [{ area: "ENGINE", name: "ZAKHIRI", isKetua: true }, { area: "CHASIS", name: "ZIKRI", isKetua: false }, { area: "ELECTRICAL", name: "NABILA", isKetua: false }] },
+      { sem: "Semester 2", prog: "DAD", kelas: "DAD 2C", kursus: "DJA20132 - Automotive Workshop Practice 1", ketua: "ZULFADLI", staff: [{ area: "ENGINE", name: "ZULFADLI", isKetua: true }, { area: "CHASIS", name: "ZAKHIRI", isKetua: false }, { area: "ELECTRICAL", name: "ATHIQAH", isKetua: false }] },
+      { sem: "Semester 2", prog: "DAD", kelas: "DAD 2D", kursus: "DJA20132 - Automotive Workshop Practice 1", ketua: "ZAIDI", staff: [{ area: "ENGINE", name: "ZAIDI", isKetua: true }, { area: "CHASIS", name: "FARHAN", isKetua: false }, { area: "ELECTRICAL", name: "RAZAK", isKetua: false }] },
+      { sem: "Semester 2", prog: "DEM", kelas: "DEM 2A", kursus: "DJM20172 - Mechatronic Workshop Practice 2", ketua: "HELMI S", staff: [{ area: "WIRE CUT", name: "HELMI S", isKetua: true }, { area: "RP", name: "FIRDAUS", isKetua: false }, { area: "MILLING / TURNING", name: "MAZNAH", isKetua: false }] },
+      { sem: "Semester 3", prog: "DAD", kelas: "DAD 3A", kursus: "DJA30132 - Automotive Workshop Practice 2", ketua: "HADI", staff: [{ area: "ENGINE", name: "HADI", isKetua: true }, { area: "CHASIS", name: "ZULFADLI", isKetua: false }, { area: "VEHICLE DIAGNOSIS", name: "AZRIL", isKetua: false }] },
+      { sem: "Semester 4", prog: "DTP", kelas: "DTP 4A", kursus: "DJF42062 - Manufacturing Workshop Practice 3", ketua: "KHOIRUDIN", staff: [{ area: "ROBOT", name: "KHOIRUDIN", isKetua: true }, { area: "PLC", name: "MAZNAH / ZAMBREE", isKetua: false }, { area: "AM", name: "NAZROL", isKetua: false }, { area: "PP", name: "FAIZAH", isKetua: false }] },
+      { sem: "Semester 4", prog: "DAD", kelas: "DAD 4A", kursus: "DJA40152 - Automotive Workshop Practice 3", ketua: "HASMAWI", staff: [{ area: "ENGINE", name: "HASMAWI", isKetua: true }, { area: "CHASIS", name: "HADI", isKetua: false }, { area: "VEHICLE DIAGNOSIS", name: "AZRIL", isKetua: false }] },
+      { sem: "Semester 4", prog: "DAD", kelas: "DAD 4B", kursus: "DJA40152 - Automotive Workshop Practice 3", ketua: "HADI", staff: [{ area: "ENGINE", name: "HADI", isKetua: true }, { area: "CHASIS", name: "FARHAN", isKetua: false }, { area: "VEHICLE DIAGNOSIS", name: "RAZIS", isKetua: false }] },
+      { sem: "Semester 4", prog: "DAD", kelas: "DAD 4C", kursus: "DJA40152 - Automotive Workshop Practice 3", ketua: "NABILA", staff: [{ area: "ENGINE", name: "AZRIL", isKetua: false }, { area: "CHASIS", name: "HASMAWI", isKetua: false }, { area: "VEHICLE DIAGNOSIS", name: "NABILA", isKetua: true }] },
+      { sem: "Semester 4", prog: "DAD", kelas: "DAD 4D", kursus: "DJA40152 - Automotive Workshop Practice 3", ketua: "AZRIL", staff: [{ area: "ENGINE", name: "HASMAWI / LUQMAN", isKetua: false }, { area: "CHASIS", name: "FARHAN", isKetua: false }, { area: "VEHICLE DIAGNOSIS", name: "AZRIL", isKetua: true }] }
+    ];
+
+    let appConfig = JSON.parse(localStorage.getItem('jkm_psas_config_v3')) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+
+    const savedCqi = JSON.parse(localStorage.getItem('jkm_psas_cqi_status_v4') || 'null');
+    let cqiStatus = (savedCqi !== null)
+      ? savedCqi
+      : JSON.parse(JSON.stringify(DEFAULT_CQI_STATUS));
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(label || 'Pautan berjaya disalin!');
+        }).catch(() => fallbackCopyText(text, label));
+      } else {
+        fallbackCopyText(text, label);
+      }
+    }
+
+    function fallbackCopyText(text, label) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(label || 'Pautan berjaya disalin!');
+      } catch (err) {
+        showToast('Gagal menyalin pautan secara automatik.');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function showSection(secId) {
+      const sections = ['dashboard', 'cqi', 'jadual', 'surat', 'pb50', 'ipdp', 'pk', 'ifrp', 'risiko', 'bengkel'];
+      sections.forEach(id => {
+        const el = document.getElementById('sec-' + id);
+        if (el) el.classList.toggle('hidden', id !== secId);
+      });
+      const backBtn = document.getElementById('btn-back-dashboard');
+      if (secId === 'dashboard') {
+        backBtn.classList.add('hidden');
+        backBtn.classList.remove('flex');
+      } else {
+        backBtn.classList.remove('hidden');
+        backBtn.classList.add('flex');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function renderDashboardCards() {
+      document.getElementById('dash-session-badge').textContent = appConfig.sessionLabel;
+      const grid = document.getElementById('dashboard-modules-grid');
+      grid.innerHTML = appConfig.modules.map(m => `
+        <div onclick="showSection('${m.id}')" class="module-card cursor-pointer bg-white rounded-2xl border border-slate-200 ${m.borderHover} p-5 flex items-start gap-4 shadow-sm group">
+          <div class="relative shrink-0">
+            <div class="module-icon w-14 h-14 rounded-2xl bg-gradient-to-br ${m.gradient} text-white flex items-center justify-center shadow-md">
+              <i data-lucide="${m.icon}" class="w-7 h-7"></i>
+            </div>
+            <span class="absolute -top-2 -left-2 w-6 h-6 rounded-full bg-slate-900 text-amber-400 text-[10px] font-extrabold flex items-center justify-center border-2 border-white shadow">
+              ${m.num}
+            </span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base truncate group-hover:text-indigo-600 transition">${m.shortTitle}</h4>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 shrink-0 transition"></i>
+            </div>
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">${m.subtitle}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSharePointCards() {
+      appConfig.modules.forEach(m => {
+        if (!m.url) return;
+        const container = document.getElementById('card-' + m.id);
+        if (!container) return;
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div class="space-y-2.5 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold tracking-wide">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>${m.badge}</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${m.cardTitle}</h2>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${m.cardDesc}</p>
+                <div class="pt-1 flex items-center gap-2 text-[11px] font-mono text-slate-400 truncate">
+                  <i data-lucide="link" class="w-3.5 h-3.5 shrink-0 text-slate-500"></i>
+                  <span class="truncate">${m.url}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+                <a href="${m.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r ${m.gradient} text-white text-xs sm:text-sm font-bold shadow-md hover:opacity-95 transition">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                  <span>${m.btnText}</span>
+                </a>
+                <button onclick="copyText('${m.url}', 'Pautan ${m.shortTitle} berjaya disalin!')" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold border border-slate-200 transition">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span>Salin Pautan</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // MODULE 1: CQI (KP) FUNCTIONS
+    function populateCqiCourseFilter() {
+      const sel = document.getElementById('cqi-filter-course');
+      sel.innerHTML = '<option value="ALL">Semua Kursus (35 Kursus)</option>';
+      const courses = [...new Set(CQI_KP_DATA.map(item => item.course))];
+      courses.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        sel.appendChild(opt);
+      });
+    }
+
+    function getCqiKey(idx) {
+      return 'row_' + idx;
+    }
+
+    function isRowComplete(idx) {
+      const st = cqiStatus[getCqiKey(idx)];
+      if (!st) return false;
+      return !!(st.corrClo && st.corrGrade && st.cloPloGsa && st.ploGsa && st.cafa && st.analisa);
+    }
+
+    function toggleCqiCheck(idx, field) {
+      const key = getCqiKey(idx);
+      if (!cqiStatus[key]) {
+        cqiStatus[key] = { corrClo: false, corrGrade: false, cloPloGsa: false, ploGsa: false, cafa: false, analisa: false };
+      }
+      cqiStatus[key][field] = !cqiStatus[key][field];
+      localStorage.setItem('jkm_psas_cqi_status_v4', JSON.stringify(cqiStatus));
+      renderCqiTable();
+    }
+
+    function toggleAllRowCqi(idx) {
+      const key = getCqiKey(idx);
+      const complete = isRowComplete(idx);
+      const newVal = !complete;
+      cqiStatus[key] = {
+        corrClo: newVal,
+        corrGrade: newVal,
+        cloPloGsa: newVal,
+        ploGsa: newVal,
+        cafa: newVal,
+        analisa: newVal
+      };
+      localStorage.setItem('jkm_psas_cqi_status_v4', JSON.stringify(cqiStatus));
+      renderCqiTable();
+    }
+
+    function openResetCqiModal() {
+      const modal = document.getElementById('modal-reset-cqi');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeResetCqiModal() {
+      const modal = document.getElementById('modal-reset-cqi');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetCqiChecklist() {
+      cqiStatus = {};
+      localStorage.setItem('jkm_psas_cqi_status_v4', JSON.stringify(cqiStatus));
+      renderCqiTable();
+      closeResetCqiModal();
+      showToast('Semua tanda semak CQI telah ditetapkan semula.');
+    }
+
+    function exportCqiCsv() {
+      const headers = [
+        "Kursus",
+        "Bil",
+        "Nama Pensyarah",
+        "Kelas",
+        "Graf CORR CLO",
+        "Graf CORR Grade",
+        "CLO / PLO / GSA",
+        "Graf PLO / GSA",
+        "Graf CAFA (jika ada)",
+        "Analisa Penilaian Akhir",
+        "Status Keseluruhan"
+      ];
+
+      const escapeCsv = (val) => {
+        const str = String(val ?? '');
+        if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      };
+
+      const rows = CQI_KP_DATA.map((item, idx) => {
+        const st = cqiStatus[getCqiKey(idx)] || {};
+        const complete = isRowComplete(idx);
+        return [
+          item.course,
+          item.bil,
+          item.name,
+          item.kelas,
+          st.corrClo ? 'Ya' : 'Tidak',
+          st.corrGrade ? 'Ya' : 'Tidak',
+          st.cloPloGsa ? 'Ya' : 'Tidak',
+          st.ploGsa ? 'Ya' : 'Tidak',
+          st.cafa ? 'Ya' : 'Tidak',
+          st.analisa ? 'Ya' : 'Tidak',
+          complete ? 'LENGKAP' : 'BELUM LENGKAP'
+        ].map(escapeCsv).join(',');
+      });
+
+      const csvContent = '\uFEFF' + [headers.map(escapeCsv).join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Laporan_Semakan_CQI_KP_JKM_PSAS.csv';
+      a.click();
+      showToast('Laporan CSV CQI (KP) berjaya dimuat turun!');
+    }
+
+    function renderCqiTable() {
+      const courseFilter = document.getElementById('cqi-filter-course').value;
+      const statusFilter = document.getElementById('cqi-filter-status').value;
+      const q = document.getElementById('cqi-search-input').value.toLowerCase().trim();
+      const tbody = document.getElementById('cqi-table-body');
+
+      // Update stats
+      let totalComplete = 0;
+      CQI_KP_DATA.forEach((_, idx) => {
+        if (isRowComplete(idx)) totalComplete++;
+      });
+      document.getElementById('cqi-stat-total').textContent = CQI_KP_DATA.length;
+      document.getElementById('cqi-stat-complete').textContent = totalComplete;
+      document.getElementById('cqi-stat-pending').textContent = CQI_KP_DATA.length - totalComplete;
+
+      const filtered = CQI_KP_DATA.map((item, idx) => ({ ...item, idx })).filter(item => {
+        const matchCourse = courseFilter === 'ALL' || item.course === courseFilter;
+        const complete = isRowComplete(item.idx);
+        const matchStatus = statusFilter === 'ALL' || (statusFilter === 'COMPLETE' && complete) || (statusFilter === 'INCOMPLETE' && !complete);
+        const matchQ = !q || item.name.toLowerCase().includes(q) || item.kelas.toLowerCase().includes(q) || item.course.toLowerCase().includes(q);
+        return matchCourse && matchStatus && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500 font-medium">Tiada padanan kursus atau pensyarah yang sepadan dengan carian anda.</td></tr>`;
+        return;
+      }
+
+      let lastCourse = '';
+      let html = '';
+      filtered.forEach(item => {
+        if (item.course !== lastCourse) {
+          lastCourse = item.course;
+          html += `
+            <tr class="bg-blue-50/90 border-y border-blue-200">
+              <td colspan="10" class="py-2.5 px-4 font-extrabold text-blue-950 text-xs tracking-wide uppercase">
+                ${item.course}
+              </td>
+            </tr>
+          `;
+        }
+
+        const st = cqiStatus[getCqiKey(item.idx)] || {};
+        const complete = isRowComplete(item.idx);
+        const fields = ['corrClo', 'corrGrade', 'cloPloGsa', 'ploGsa', 'cafa', 'analisa'];
+
+        html += `
+          <tr class="${complete ? 'bg-emerald-50/40' : 'hover:bg-slate-50'} transition">
+            <td class="py-2.5 px-3 text-center font-semibold text-slate-600 border-r border-slate-200">${item.bil}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900 border-r border-slate-200">
+              <div class="flex items-center justify-between gap-2">
+                <span>${item.name}</span>
+                ${complete ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold shrink-0">LENGKAP</span>' : ''}
+              </div>
+            </td>
+            <td class="py-2.5 px-3 font-semibold text-indigo-700 border-r border-slate-200">${item.kelas}</td>
+            ${fields.map(f => `
+              <td class="py-2.5 px-2 text-center border-r border-slate-200">
+                <input type="checkbox" ${st[f] ? 'checked' : ''} onchange="toggleCqiCheck(${item.idx}, '${f}')" class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+              </td>
+            `).join('')}
+            <td class="py-2.5 px-2 text-center no-print">
+              <button onclick="toggleAllRowCqi(${item.idx})" class="px-2 py-1 rounded-lg text-[11px] font-bold transition ${complete ? 'bg-slate-200 hover:bg-slate-300 text-slate-700' : 'bg-blue-600 hover:bg-blue-700 text-white'}">
+                ${complete ? 'Batal' : 'Tanda Semua'}
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    function renderPkTable() {
+      const cat = document.getElementById('pk-filter-category').value;
+      const q = document.getElementById('pk-search-input').value.toLowerCase().trim();
+      const tbody = document.getElementById('pk-table-body');
+
+      const filtered = PK_RECORDS.filter(r => {
+        const matchCat = cat === 'ALL' || r.pk === cat;
+        const matchQ = !q || [r.rekod, r.pk, r.fail, r.ruj, r.lokasi, r.cara, r.pegawai, r.section].some(v => v.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500 font-medium">Tiada rekod kualiti yang sepadan dengan carian anda.</td></tr>`;
+        return;
+      }
+
+      let lastSection = '';
+      let html = '';
+      filtered.forEach(r => {
+        if (r.section !== lastSection) {
+          lastSection = r.section;
+          html += `
+            <tr class="bg-indigo-50/90 border-y border-indigo-200">
+              <td colspan="10" class="py-2.5 px-4 font-extrabold text-indigo-950 text-xs tracking-wide uppercase">
+                ${r.section}
+              </td>
+            </tr>
+          `;
+        }
+        html += `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-2.5 px-3 text-center font-semibold text-slate-600 border-r border-slate-200">${r.bil}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900 border-r border-slate-200">${r.rekod}</td>
+            <td class="py-2.5 px-3 font-semibold text-indigo-700 border-r border-slate-200 whitespace-nowrap">${r.pk}</td>
+            <td class="py-2.5 px-3 text-slate-700 border-r border-slate-200">${r.fail}</td>
+            <td class="py-2.5 px-3 font-mono text-[11px] text-slate-700 border-r border-slate-200 whitespace-nowrap">${r.ruj}</td>
+            <td class="py-2.5 px-3 text-slate-700 border-r border-slate-200">${r.lokasi}</td>
+            <td class="py-2.5 px-3 text-slate-700 border-r border-slate-200">${r.cara}</td>
+            <td class="py-2.5 px-3 text-slate-700 border-r border-slate-200">${r.tempoh}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-800 border-r border-slate-200">${r.pegawai}</td>
+            <td class="py-2.5 px-3 text-slate-600">${r.lupus}</td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function renderBengkelCards() {
+      const sem = document.getElementById('bengkel-filter-sem').value;
+      const prog = document.getElementById('bengkel-filter-prog').value;
+      const q = document.getElementById('bengkel-search').value.toLowerCase().trim();
+      const grid = document.getElementById('bengkel-cards-grid');
+
+      const filtered = BENGKEL_DATA.filter(b => {
+        const mSem = sem === 'ALL' || b.sem === sem;
+        const mProg = prog === 'ALL' || b.prog === prog;
+        const mQ = !q || b.kelas.toLowerCase().includes(q) || b.kursus.toLowerCase().includes(q) || b.ketua.toLowerCase().includes(q) || b.staff.some(s => s.name.toLowerCase().includes(q) || s.area.toLowerCase().includes(q));
+        return mSem && mProg && mQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-10 text-center text-slate-500 text-xs font-semibold">Tiada kelas atau pensyarah dijumpai untuk tapisan semasa.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((b) => `
+        <div onclick="openBengkelModal(${BENGKEL_DATA.indexOf(b)})" class="cursor-pointer rounded-2xl border border-slate-200 hover:border-amber-400 bg-slate-50/50 hover:bg-white p-4 shadow-sm hover:shadow-md transition space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-extrabold">${b.kelas}</span>
+            <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100">${b.sem}</span>
+          </div>
+          <div class="text-xs font-bold text-slate-700 line-clamp-1">${b.kursus}</div>
+          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="crown" class="w-4 h-4 text-amber-600 shrink-0"></i>
+              <div>
+                <div class="text-[10px] font-bold uppercase text-amber-800">Ketua Bengkel</div>
+                <div class="text-xs font-extrabold text-slate-900">${b.ketua}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold text-amber-700 underline">Perincian</span>
+          </div>
+          <div class="space-y-1.5 pt-1">
+            ${b.staff.map(s => `
+              <div class="flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-lg bg-white border border-slate-100">
+                <span class="font-semibold text-slate-500">${s.area}</span>
+                <span class="${s.isKetua ? 'font-extrabold text-amber-700' : 'font-semibold text-slate-800'}">${s.name}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openBengkelModal(index) {
+      const b = BENGKEL_DATA[index];
+      document.getElementById('mb-sem').textContent = b.sem + " • PROGRAM " + b.prog;
+      document.getElementById('mb-class').textContent = "Kelas " + b.kelas;
+      document.getElementById('mb-course').textContent = b.kursus;
+      document.getElementById('mb-leader').textContent = b.ketua;
+      document.getElementById('mb-staff-list').innerHTML = b.staff.map(s => `
+        <div class="flex items-center justify-between p-3 rounded-xl border ${s.isKetua ? 'bg-amber-50/70 border-amber-300' : 'bg-slate-50 border-slate-200'}">
+          <span class="font-bold text-slate-700">${s.area}</span>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-slate-900">${s.name}</span>
+            ${s.isKetua ? '<span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-extrabold">KETUA BENGKEL</span>' : ''}
+          </div>
+        </div>
+      `).join('');
+      const modal = document.getElementById('modal-bengkel');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeBengkelModal() {
+      const modal = document.getElementById('modal-bengkel');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openConfigModal() {
+      document.getElementById('cfg-session').value = appConfig.sessionLabel;
+      const container = document.getElementById('cfg-links-container');
+      container.innerHTML = appConfig.modules.map(m => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+          <div class="font-extrabold text-slate-900">${m.title}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Tajuk Kad</label>
+              <input id="cfg-title-${m.id}" type="text" value="${m.cardTitle.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">URL SharePoint Rasmi</label>
+              <input id="cfg-url-${m.id}" type="url" value="${m.url.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+      const modal = document.getElementById('modal-config');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeConfigModal() {
+      const modal = document.getElementById('modal-config');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveConfigChanges() {
+      appConfig.sessionLabel = document.getElementById('cfg-session').value.trim() || appConfig.sessionLabel;
+      appConfig.modules.forEach(m => {
+        const tEl = document.getElementById('cfg-title-' + m.id);
+        const uEl = document.getElementById('cfg-url-' + m.id);
+        if (tEl && tEl.value.trim()) m.cardTitle = tEl.value.trim();
+        if (uEl && uEl.value.trim()) m.url = uEl.value.trim();
+      });
+      localStorage.setItem('jkm_psas_config_v3', JSON.stringify(appConfig));
+      renderDashboardCards();
+      renderSharePointCards();
+      closeConfigModal();
+      showToast('Tetapan & pautan berjaya dikemas kini!');
+    }
+
+    function resetDefaultConfig() {
+      localStorage.removeItem('jkm_psas_config_v3');
+      appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      renderDashboardCards();
+      renderSharePointCards();
+      closeConfigModal();
+      showToast('Tetapan dikembalikan kepada asal.');
+    }
+
+    function exportJsonConfig() {
+      const blob = new Blob([JSON.stringify(appConfig, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'konfigurasi_unit_kualiti_jkm_psas.json';
+      a.click();
+    }
+
+    function importJsonConfig(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.modules) {
+            appConfig = parsed;
+            localStorage.setItem('jkm_psas_config_v3', JSON.stringify(appConfig));
+            renderDashboardCards();
+            renderSharePointCards();
+            closeConfigModal();
+            showToast('Konfigurasi JSON berjaya diimport!');
+          } else {
+            showToast('Struktur fail JSON tidak sah.');
+          }
+        } catch (err) {
+          showToast('Fail JSON tidak sah.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadUpdatedHtml() {
+      saveConfigChanges();
+      const docClone = document.documentElement.cloneNode(true);
+      const scripts = docClone.querySelectorAll('script');
+      scripts.forEach(s => {
+        if (s.textContent.includes('const DEFAULT_CONFIG =')) {
+          s.textContent = s.textContent.replace(
+            /const DEFAULT_CONFIG = [\s\S]*?;\n\n    const CQI_KP_DATA/,
+            'const DEFAULT_CONFIG = ' + JSON.stringify(appConfig, null, 2) + ';\n\n    const CQI_KP_DATA'
+          );
+          s.textContent = s.textContent.replace(
+            /const DEFAULT_CQI_STATUS = [\s\S]*?;\n\n    const savedCqi/,
+            'const DEFAULT_CQI_STATUS = ' + JSON.stringify(cqiStatus) + ';\n\n    const savedCqi'
+          );
+        }
+      });
+      const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Sistem Pengurusan Unit Kualiti — JKM PSAS.html';
+      a.click();
+      showToast('Fail Sistem Pengurusan Unit Kualiti — JKM PSAS.html sedia dimuat turun!');
+    }
+
+    // INIT
+    renderDashboardCards();
+    renderSharePointCards();
+    populateCqiCourseFilter();
+    renderCqiTable();
+    renderPkTable();
+    renderBengkelCards();
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>
